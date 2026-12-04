@@ -119,12 +119,12 @@ main{position:relative;z-index:1;padding:16px 12px 110px;max-width:560px;margin:
 .slot-box .pr{color:var(--gold);font-size:.7rem}
 .slot-box .cnt{font-size:.66rem;color:var(--dim);margin-top:2px}
 .arrow-mid{font-size:1.5rem;color:var(--gold)}
-.wheel-wrap{position:relative;width:196px;height:196px;margin:0 auto 14px}
+/* wheel-wrap size in UPD3 block */
 .wheel{width:100%;height:100%;border-radius:50%;background:conic-gradient(#1a1610 0deg 360deg);border:4px solid var(--border);position:relative;transition:transform 4s cubic-bezier(.12,.8,.2,1);box-shadow:0 0 32px rgba(240,193,75,.2)}
 .wheel-inner{position:absolute;inset:18px;border-radius:50%;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
 .wheel-chance{font-family:Orbitron,sans-serif;font-size:1.8rem;font-weight:800;color:var(--gold)}
 .wheel-label{font-size:.68rem;color:var(--dim);text-transform:uppercase}
-.wheel-pointer{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-size:1.35rem;color:var(--gold);z-index:5}
+.wheel-pointer-legacy{display:none}
 .mult-row{display:flex;justify-content:center;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .mult-btn{padding:8px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:600;cursor:pointer;font-size:.86rem}
 .mult-btn.active{background:var(--gold);color:#1a1200;border-color:var(--gold)}
@@ -364,6 +364,86 @@ body.theme-honey .bg-glow{background:radial-gradient(ellipse 100% 60% at 50% -20
 .codex-cell .ce{font-size:1.6rem;line-height:1}
 .codex-cell .cn{font-size:.62rem;color:var(--dim);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 
+
+.mut-badge{display:inline-block;font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:8px;margin-top:3px;letter-spacing:.03em}
+.mut-GOLD{background:linear-gradient(135deg,#3a2a0c,#5a4010);color:#f0c14b;border:1px solid #f0c14b}
+.mut-RAINBOW{background:linear-gradient(135deg,#2a0a38,#0a2a38);color:#e0a0ff;border:1px solid #c084fc}
+.mut-CANDY{background:linear-gradient(135deg,#3a0a28,#4a1838);color:#f9a8d4;border:1px solid #f472b6}
+body.theme-candy{--bg:#1a0612;--card:#2a1020;--card2:#381828;--border:#7a2d55;--gold:#f9a8d4;--amber:#fb7185;--text:#fff0f7;--dim:#d4a0b8;--glow:rgba(244,114,182,.35);--purple:#f0abfc;--cyan:#f9a8d4}
+body.theme-candy .bg-glow{background:radial-gradient(ellipse 90% 55% at 50% -15%,rgba(244,114,182,.22),transparent 55%),radial-gradient(ellipse 40% 40% at 90% 90%,rgba(251,113,133,.12),transparent)}
+body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.08;font-size:1.8rem;line-height:3rem;word-break:break-all;overflow:hidden}
+.admin-fab{position:fixed;right:12px;bottom:56px;z-index:120;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,#3a2a0c,#1a1208);color:var(--gold);font-size:1.3rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45);display:none;align-items:center;justify-content:center}
+.admin-fab.show{display:flex}
+#admin-modal .modal-sheet{max-height:88vh;overflow-y:auto}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.admin-grid .btn-shop,.admin-grid .btn-sec{width:100%;padding:10px;font-size:.8rem;margin:0}
+.admin-section{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.admin-section h4{color:var(--gold);margin-bottom:8px;font-size:.9rem}
+#admin-broadcast{position:fixed;top:20%;left:50%;transform:translateX(-50%);z-index:400;background:linear-gradient(135deg,#1a1208,#2a1a10);border:2px solid var(--gold);border-radius:16px;padding:18px 22px;max-width:92vw;width:360px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);display:none;animation:authIn .35s ease}
+#admin-broadcast.show{display:block}
+#admin-broadcast .ab-title{font-size:.72rem;color:var(--dim);margin-bottom:6px;text-transform:uppercase}
+#admin-broadcast .ab-msg{font-size:1.05rem;font-weight:700;color:var(--text);line-height:1.4}
+
+
+.header{flex-wrap:wrap;row-gap:6px}
+.header-right{flex:1;min-width:0}
+.header-row2{display:flex;flex-wrap:wrap;gap:5px;width:100%;justify-content:flex-end;align-items:center}
+.curr-box{padding:5px 8px;font-size:.78rem}
+.header-btn{padding:5px 8px;font-size:.7rem}
+.wheel-wrap{position:relative;width:220px;height:220px;margin:0 auto 14px}
+.wheel{
+  width:100%;height:100%;border-radius:50%;
+  border:4px solid var(--border);
+  position:relative;
+  box-shadow:0 0 32px rgba(240,193,75,.2), inset 0 0 24px rgba(0,0,0,.35);
+  background:conic-gradient(#1a1610 0deg 360deg);
+  transition:none !important;
+  transform:none !important;
+}
+.wheel-inner{
+  position:absolute;inset:22px;border-radius:50%;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;
+  border:1px solid var(--border);
+}
+.wheel-chance{font-family:Orbitron,sans-serif;font-size:1.8rem;font-weight:800;color:var(--gold)}
+.wheel-label{font-size:.68rem;color:var(--dim);text-transform:uppercase}
+/* стрелка СВЕРХУ, крутится вокруг центра колеса */
+.upg-needle{
+  position:absolute;inset:0;z-index:6;pointer-events:none;
+  transform-origin:50% 50%;
+  transition:none;
+}
+.upg-needle .tip{
+  position:absolute;top:4px;left:50%;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:9px solid transparent;border-right:9px solid transparent;
+  border-top:16px solid #ffb020; /* остриё вниз, к центру */
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));
+}
+.upg-needle .tip::after{
+  content:'';position:absolute;top:-20px;left:50%;transform:translateX(-50%);
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  border:2px solid #1a1200;
+}
+.upg-needle .arm{
+  position:absolute;top:18px;left:50%;transform:translateX(-50%);
+  width:3px;height:calc(50% - 22px);
+  background:linear-gradient(180deg,#ffb020,#f0c14b88);
+  border-radius:2px;
+  transform-origin:top center;
+  margin-left:0;
+}
+.upg-luck-hint{text-align:center;color:var(--dim);font-size:.78rem;margin:6px 0 10px;min-height:1.1em}
+#admin-broadcast{
+  background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.25)!important;
+  backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.35)!important;
+}
+#admin-broadcast .ab-title{color:rgba(255,255,255,.75)!important;letter-spacing:.12em;font-weight:800}
+#admin-broadcast .ab-msg{color:#fff!important;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+#econ-warn-modal .modal-sheet{border:2px solid var(--red)}
+.lb-admin-badge{font-size:.62rem;padding:2px 6px;border-radius:6px;background:#3a2a0c;color:var(--gold);margin-left:4px;font-weight:800}
+
 </style>
 </head>
 <body>
@@ -418,19 +498,22 @@ body.theme-honey .bg-glow{background:radial-gradient(ellipse 100% 60% at 50% -20
 <div class="logo">🐝 Пчелко<span>Грейд</span></div>
 <div class="header-right">
 <div class="online-box">🟢 <span id="online-count">—</span></div>
-<div class="user-chip" id="user-chip"></div><div id="user-rank" style="font-size:.68rem;color:var(--gold);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+<div class="user-chip" id="user-chip"></div>
+<div id="user-rank" style="font-size:.68rem;color:var(--gold);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
 <div class="curr-box">🍯 <span id="balance">0</span></div>
 <div class="curr-box">🟤 <span id="cells">0</span></div>
 <div class="curr-box">🏰 <span id="neon">0</span></div>
 <div class="curr-box">🎫 <span id="tickets">0</span></div>
+</div>
+<div class="header-row2">
 <button type="button" class="header-btn" id="btn-daily">🎁</button>
-<button type="button" class="header-btn" id="btn-stats">Статистика</button>
+<button type="button" class="header-btn" id="btn-stats">📊</button>
 <button type="button" class="header-btn" id="btn-contracts" title="Контракты дня">📋</button>
 <button type="button" class="header-btn" id="btn-upd" title="Обновления">📄</button>
-<button type="button" class="header-btn" id="btn-codex" title="Индекс чекушек">📖</button>
+<button type="button" class="header-btn" id="btn-codex" title="Индекс">📖</button>
 <button type="button" class="header-btn" id="btn-friends" title="Друзья">👥</button>
 <button type="button" class="header-btn" id="btn-settings">⚙️</button>
-<button type="button" class="header-btn" id="btn-bp-header" title="Батл-пасс">🐷</button>
+<button type="button" class="header-btn" id="btn-bp-header" title="Батл-пасс">🍾</button>
 <button type="button" class="logout-btn" id="logout-btn">выйти</button>
 </div>
 </header>
@@ -445,7 +528,7 @@ body.theme-honey .bg-glow{background:radial-gradient(ellipse 100% 60% at 50% -20
 <button type="button" class="nav-btn" data-tab="history">История</button>
 <button type="button" class="nav-btn" data-tab="leaders">Топ</button>
 </nav>
-<div id="admin-news" style="max-width:560px;margin:0 auto;padding:10px 14px;background:linear-gradient(90deg,#1a1408,#241c0c);border-bottom:1px solid #3a2e10;color:var(--gold);font-size:.82rem">📄 <b style="color:var(--gold)">UPD2</b> — трейды · BP · работа · темы профиля · баланс экономики</div>
+<div id="admin-news" style="max-width:560px;margin:0 auto;padding:10px 14px;background:linear-gradient(90deg,#1a1408,#241c0c);border-bottom:1px solid #3a2e10;color:var(--gold);font-size:.82rem">📄 <b style="color:var(--gold)">UPD3</b> — стрелка апгрейда · удача ×2–×4 · BP Чекушки · новые кейсы · баланс</div>
 <main>
 <section id="tab-cases" class="tab active">
 <div class="hourly-box">
@@ -478,13 +561,19 @@ body.theme-honey .bg-glow{background:radial-gradient(ellipse 100% 60% at 50% -20
 <div class="arrow-mid">→</div>
 <div class="slot-box" id="slot-to"><div>Цель</div></div>
 </div>
-<div class="wheel-wrap"><div class="wheel-pointer">▼</div><div class="wheel" id="wheel"><div class="wheel-inner"><div class="wheel-chance" id="wheel-chance">0%</div><div class="wheel-label">шанс</div></div></div></div>
+<div class="wheel-wrap" id="wheel-wrap">
+<div class="wheel" id="wheel">
+  <div class="wheel-inner"><div class="wheel-chance" id="wheel-chance">0%</div><div class="wheel-label">шанс</div></div>
+</div>
+<div class="upg-needle" id="wheel-pointer"><div class="tip"></div><div class="arm"></div></div>
+</div>
+<div class="upg-luck-hint" id="upg-luck-hint">Удача апгрейда — только от глобальных ивентов</div>
 <div class="mult-row">
-<button type="button" class="mult-btn" data-m="2">x2</button>
-<button type="button" class="mult-btn" data-m="3">x3</button>
-<button type="button" class="mult-btn" data-m="5">x5</button>
-<button type="button" class="mult-btn" data-m="8">x8</button>
-<button type="button" class="mult-btn" data-m="10">x10</button>
+<button type="button" class="mult-btn" data-m="2">цель x2</button>
+<button type="button" class="mult-btn" data-m="3">цель x3</button>
+<button type="button" class="mult-btn" data-m="5">цель x5</button>
+<button type="button" class="mult-btn" data-m="8">цель x8</button>
+<button type="button" class="mult-btn" data-m="10">цель x10</button>
 </div>
 <div id="mult-options" style="display:none;margin-bottom:12px">
 <div style="text-align:center;color:var(--dim);font-size:.78rem;margin-bottom:6px">Выбери цель (лучше / ровно / чуть хуже):</div>
@@ -501,7 +590,7 @@ body.theme-honey .bg-glow{background:radial-gradient(ellipse 100% 60% at 50% -20
 </section>
 <section id="tab-battlepass" class="tab">
 <div class="section-title">Батл-пасс <button type="button" class="header-btn" id="bp-back-set" style="float:right">← Настройки</button></div>
-<div class="section-sub">Хрючево · часть 1+2 · до 100 уровней</div>
+<div class="section-sub">Чекушки · часть 1+2 · до 100 уровней</div>
 <div class="contest-card">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
 <div style="font-size:.84rem;color:var(--dim)">Уровень пасса</div>
@@ -514,8 +603,8 @@ body.theme-honey .bg-glow{background:radial-gradient(ellipse 100% 60% at 50% -20
 <button type="button" class="btn-shop purple" id="bp-claim-track">Забрать награды</button>
 </div>
 <div id="bp-post50" style="display:none;text-align:center;padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;background:#1a0a28">
-<div style="color:var(--purple);font-weight:700;margin-bottom:6px">🐷 Пост-пасс · Хрючево</div>
-<div style="font-size:.8rem;color:var(--dim);margin-bottom:8px">Нужно <strong id="bp-pig-need">500</strong> XP за каждый кейс «Хрючево»</div>
+<div style="color:var(--purple);font-weight:700;margin-bottom:6px">🍾 Пост-пасс · Чекушки</div>
+<div style="font-size:.8rem;color:var(--dim);margin-bottom:8px">Нужно <strong id="bp-pig-need">500</strong> XP за каждый кейс «Чекушки»</div>
 <div style="height:8px;background:#0c0a08;border-radius:6px;overflow:hidden;margin-bottom:6px"><div id="bp-pig-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#f472b6,#c084fc)"></div></div>
 <div style="font-size:.78rem;color:var(--dim)"><span id="bp-pig-xp">0</span> XP · получено кейсов: <strong id="bp-pig-got">0</strong></div>
 </div>
@@ -618,8 +707,9 @@ body.theme-honey .bg-glow{background:radial-gradient(ellipse 100% 60% at 50% -20
 <div class="shop-row"><div class="shop-info"><div class="shop-name">🍯 Удача X2 для всех</div><div class="shop-desc">4 мин · с 3 ур. · повтор = +4 мин</div><div class="shop-price">100 🏰</div></div><button type="button" class="btn-shop" data-global-event="luck2">Запустить</button></div>
 <div class="shop-row"><div class="shop-info"><div class="shop-name">💜 Удача X3 для всех</div><div class="shop-desc">4 мин · с 3 ур. · повтор = +4 мин</div><div class="shop-price">300 🏰</div></div><button type="button" class="btn-shop purple" data-global-event="luck3">Запустить</button></div>
 <div class="shop-row"><div class="shop-info"><div class="shop-name">⚡ Удача X5 для всех</div><div class="shop-desc">4 мин · с 3 ур. · повтор = +4 мин</div><div class="shop-price">720 🏰</div></div><button type="button" class="btn-shop purple" data-global-event="luck5">Запустить</button></div>
-<div class="shop-row"><div class="shop-info"><div class="shop-name">🥇 Золотой ивент</div><div class="shop-desc">4 мин · 50% Gold · цена ×2</div><div class="shop-price">480 🏰</div></div><button type="button" class="btn-shop" data-global-event="gold">Запустить</button></div>
-<div class="shop-row"><div class="shop-info"><div class="shop-name">🌈 Радужный ивент</div><div class="shop-desc">4 мин · 50% Rainbow · цена ×4</div><div class="shop-price">1600 🏰</div></div><button type="button" class="btn-shop cyan" data-global-event="rainbow">Запустить</button></div>
+<div class="shop-row"><div class="shop-info"><div class="shop-name">🥇 Золотой ивент</div><div class="shop-desc">4 мин · ~50% Gold · цена ×2</div><div class="shop-price">480 🏰</div></div><button type="button" class="btn-shop" data-global-event="gold">Запустить</button></div>
+<div class="shop-row"><div class="shop-info"><div class="shop-name">🌈 Радужный ивент</div><div class="shop-desc">4 мин · ~50% Rainbow · цена ×4</div><div class="shop-price">1600 🏰</div></div><button type="button" class="btn-shop cyan" data-global-event="rainbow">Запустить</button></div>
+<div class="shop-row"><div class="shop-info"><div class="shop-name">🍬 Кэнди ивент</div><div class="shop-desc">4 мин · ~50% Candy · цена ×5</div><div class="shop-price">900 🏰</div></div><button type="button" class="btn-shop" data-global-event="candy">Запустить</button></div>
 <div id="global-event-status" class="config-box" style="margin-top:10px">Сейчас глобальных ивентов нет.</div>
 </div>
 
@@ -715,6 +805,7 @@ body.theme-honey .bg-glow{background:radial-gradient(ellipse 100% 60% at 50% -20
 <button type="button" class="lb-tab active" data-metric="balance">По мёду</button>
 <button type="button" class="lb-tab" data-metric="cells">По сотам</button>
 <button type="button" class="lb-tab" data-metric="neon">По ульям</button>
+<button type="button" class="lb-tab admin-only-lb" data-metric="admins" style="display:none">Админы</button>
 </div>
 <div class="lb-list" id="lb-list"></div>
 </section>
@@ -779,16 +870,24 @@ body.theme-honey .bg-glow{background:radial-gradient(ellipse 100% 60% at 50% -20
 <div class="modal-head"><h2>📄 Обновления</h2><button type="button" class="modal-close" id="upd-close">×</button></div>
 <div style="font-size:.88rem;line-height:1.55">
 <div style="background:linear-gradient(135deg,#1a1408,#241c0c);border:1px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 0 24px rgba(240,193,75,.25);animation:pulseGold 2.4s ease infinite">
-<div style="font-weight:800;color:var(--gold);font-size:1.1rem;margin-bottom:8px">UPD2 · актуальное</div>
+<div style="font-weight:800;color:var(--gold);font-size:1.1rem;margin-bottom:8px">UPD3 · актуальное</div>
 <ul style="margin:0;padding-left:18px">
-<li>Трейды ⇄ — друзья, окно обмена, 4 мин, вибрация входящих</li>
-<li>Батл-пасс «Хрючево» ч.1+2 · до 100 ур. · 100к 🍯 → 15 XP</li>
-<li>Работа сильно бафнута (скейл с уровнем)</li>
-<li>Соты от 250 000 🍯 · цена ×1.5 с активностью</li>
-<li>Личные X2/X3 дорожают с активностью</li>
-<li>Апгрейд: макс x15, без удачи, честная кривая</li>
-<li>Кейсы понерфлены · конкурс убран</li>
-<li>Темы профиля с анимациями · лупа в магазине</li>
+<li>Апгрейд: крутится <b>стрелка</b>, шкала шанса стоит на месте</li>
+<li>Удача апгрейда ×2 / ×3 / ×4 — поднимает шанс попадания</li>
+<li>Мутации чекушек видно в инвентаре (GOLD · RAINBOW · CANDY)</li>
+<li>Новые ивенты: золотой, радужный, кэнди, шторм кейсов, медовый дождь</li>
+<li>Батл-пасс <b>«Чекушки»</b></li>
+<li>Баланс кейсов спокойнее: чаще около окупа, реже полный слив</li>
+<li>Новые кейсы и чекушки: Искра, Окуп, Легенда, Абсолют окупа</li>
+<li>Топ и интерфейс удобнее на телефоне</li>
+</ul>
+</div>
+<div style="background:#0c0a08;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px">
+<div style="font-weight:700;color:var(--dim);font-size:.95rem;margin-bottom:6px">UPD2</div>
+<ul style="margin:0;padding-left:18px;color:var(--dim);font-size:.84rem">
+<li>Трейды ⇄ — друзья, окно обмена, 4 мин</li>
+<li>Батл-пасс · работа · соты · темы профиля</li>
+<li>Апгрейд и кейсы · базовая экономика</li>
 </ul>
 </div>
 <div style="background:#0c0a08;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px">
@@ -883,7 +982,7 @@ body.theme-honey .bg-glow{background:radial-gradient(ellipse 100% 60% at 50% -20
 <div class="shop-section" style="margin-bottom:12px">
 <h3>🔊 Звук</h3>
 <div class="shop-row"><div class="shop-info"><div class="shop-name">Звук включён</div></div>
-<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="set-sound" checked style="width:20px;height:20px;accent-color:var(--gold)"/></label></div>
+<div style="margin-bottom:12px;padding:10px;border:1px solid var(--border);border-radius:12px;background:#0c0a08"><div style="font-size:.78rem;color:var(--dim);margin-bottom:6px">Служебный код (если есть)</div><div style="display:flex;gap:8px"><input id="set-admin-code" class="auth-input" type="password" placeholder="••••••••" style="margin:0;flex:1"/><button type="button" class="btn-sec" id="btn-admin-gate" style="margin:0;white-space:nowrap">OK</button></div></div><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="set-sound" checked style="width:20px;height:20px;accent-color:var(--gold)"/></label></div>
 <div class="shop-row"><div class="shop-info"><div class="shop-name">Громкость</div></div>
 <input type="range" id="set-vol" min="0" max="100" value="70" style="width:120px;accent-color:var(--gold)"/></div>
 </div>
@@ -906,12 +1005,104 @@ body.theme-honey .bg-glow{background:radial-gradient(ellipse 100% 60% at 50% -20
 </div>
 </div>
 </div>
+
+<button type="button" class="admin-fab" id="admin-fab" title="Админ-панель">🛡</button>
+<div id="admin-broadcast"><div class="ab-title">АДМИН</div><div class="ab-msg" id="ab-msg"></div></div>
+<div class="modal" id="admin-modal">
+  <div class="modal-sheet">
+    <div class="modal-head"><div class="modal-title">🛡 Админ-панель</div><button type="button" class="modal-close" id="admin-close">×</button></div>
+    <div class="admin-section">
+      <h4>Ивенты (глобальные)</h4>
+      <div class="admin-grid">
+        <button type="button" class="btn-shop" data-adm-ev="luck2">Удача X2</button>
+        <button type="button" class="btn-shop purple" data-adm-ev="luck3">Удача X3</button>
+        <button type="button" class="btn-shop purple" data-adm-ev="luck5">Удача X5</button>
+        <button type="button" class="btn-shop" data-adm-ev="gold">🥇 Gold</button>
+        <button type="button" class="btn-shop cyan" data-adm-ev="rainbow">🌈 Rainbow</button>
+        <button type="button" class="btn-shop" data-adm-ev="candy">🍬 Candy</button>
+        <button type="button" class="btn-shop" data-adm-ev="storm">🌪 Шторм кейсов</button>
+        <button type="button" class="btn-shop" data-adm-ev="honeyRain">🍯 Медовый дождь</button>
+        <button type="button" class="btn-shop purple" data-adm-ev="doubleUpg">⬆ Двойной апгрейд</button>
+        <button type="button" class="btn-shop cyan" data-adm-ev="freeHourly">⏰ Free Hourly</button>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn-sec" id="adm-extend-15">+15 мин ко всем</button>
+        <button type="button" class="btn-sec" id="adm-kill-events" style="border-color:var(--red);color:var(--red)">Стоп все ивенты</button>
+      </div>
+    </div>
+    <div class="admin-section">
+      <h4>Тема всем (форс)</h4>
+      <div class="admin-grid">
+        <button type="button" class="btn-sec" data-adm-theme="theme-bee">🐝 Пчелиная</button>
+        <button type="button" class="btn-sec" data-adm-theme="theme-candy">🍬 Кэнди</button>
+        <button type="button" class="btn-sec" data-adm-theme="theme-rose">🌹 Роза</button>
+        <button type="button" class="btn-sec" data-adm-theme="theme-honey">🍯 Мёд</button>
+        <button type="button" class="btn-sec" data-adm-theme="theme-diamond">💎 Алмаз</button>
+        <button type="button" class="btn-sec" data-adm-theme="theme-night">🌙 Ночь</button>
+        <button type="button" class="btn-sec" data-adm-theme="theme-cyber">💻 Кибер</button>
+        <button type="button" class="btn-sec" data-adm-theme="theme-lava">🔥 Лава</button>
+      </div>
+    </div>
+    <div class="admin-section">
+      <h4>Сообщение всем</h4>
+      <input class="auth-input" id="adm-msg" placeholder="Текст для всех онлайн..." style="margin-bottom:8px"/>
+      <button type="button" class="btn-shop" id="adm-send-msg" style="width:100%">Отправить всем</button>
+    </div>
+    <div class="admin-section">
+      <h4>Подарить чекушку</h4>
+      <select id="adm-item-id" class="auth-input" style="margin-bottom:8px"></select>
+      <label style="font-size:.78rem;color:var(--dim);display:block;margin-bottom:4px">Мутация</label>
+      <select id="adm-item-mut" class="auth-input" style="margin-bottom:8px">
+        <option value="">Без мутации</option>
+        <option value="GOLD">GOLD ×2</option>
+        <option value="RAINBOW">RAINBOW ×4</option>
+        <option value="CANDY">CANDY ×5</option>
+      </select>
+      <button type="button" class="btn-shop" id="adm-gift-all" style="width:100%;margin-bottom:8px">🎁 Всем онлайн / локально</button>
+      <input class="auth-input" id="adm-gift-nick" placeholder="Ник одного игрока" style="margin-bottom:8px"/>
+      <button type="button" class="btn-shop cyan" id="adm-gift-one" style="width:100%">🎁 Только этому нику</button>
+    </div>
+    <div class="admin-section">
+      <h4>Себе (абуз)</h4>
+      <div class="admin-grid">
+        <button type="button" class="btn-sec" id="adm-give-honey">+1м 🍯</button>
+        <button type="button" class="btn-sec" id="adm-give-neon">+10к 🏰</button>
+        <button type="button" class="btn-sec" id="adm-give-cells">+1к 🟤</button>
+        <button type="button" class="btn-sec" id="adm-max-level">Макс ур.</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal" id="econ-warn-modal">
+  <div class="modal-sheet">
+    <div class="modal-head"><h2 style="color:var(--red)">⚠ Экономика</h2><button type="button" class="modal-close" id="econ-warn-close">×</button></div>
+    <p style="margin-bottom:12px;line-height:1.45;font-size:.92rem">Ты слишком увлёкся ивентами. Можно <b>сломать экономику</b>. Суммарно активных ивентов больше 15 минут.</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button type="button" class="btn-shop" id="econ-ok">Я понял</button>
+      <button type="button" class="btn-shop" id="econ-cancel-all" style="background:linear-gradient(135deg,#ff4d6a,#c9184a);color:#fff">Отменить все ивенты</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <script>
 
 (function(){
 'use strict';
-const FIREBASE_CONFIG={apiKey:"AIzaSyBND6UfJXVMLM0UG1k8etev0b_TKRdNP-M",authDomain:"pchelkogradecaser.firebaseapp.com",databaseURL:"https://pchelkogradecaser-default-rtdb.europe-west1.firebasedatabase.app",projectId:"pchelkogradecaser",storageBucket:"pchelkogradecaser.firebasestorage.app",messagingSenderId:"41612999359",appId:"1:41612999359:web:44aa50a5919531bcb5640a",measurementId:"G-GMBZX7ZPJB"};
+/* ===== FIREBASE: вставь сюда новый конфиг из Console → Project settings → Your apps ===== */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyCG7gHxR-8_BvGGXm6Mj1SdyyHi35sThRA",
+  authDomain:"pchelkograde.firebaseapp.com",
+  databaseURL:"https://pchelkograde-default-rtdb.firebaseio.com",
+  projectId:"pchelkograde",
+  storageBucket:"pchelkograde.firebasestorage.app",
+  messagingSenderId:"169264065922",
+  appId:"1:169264065922:web:87cc03e5ca66159701739b",
+  measurementId:"G-CGE5M81YHQ"
+};
+/* Пока ключ мёртвый — игра в офлайне. После вставки нового конфига онлайн сам поднимется. */
 
 
 const ITEM_IMGS=(function(){
@@ -1405,7 +1596,18 @@ const ITEMS=[
 {id:509,name:'Миф улья',emoji:'✨',price:100000000000,rarity:'mythic'},
 {id:510,name:'Чекушка «Бесконечность»',emoji:'♾️',price:150000000000,rarity:'mythic'},
 {id:511,name:'Пирамида Мавроди',emoji:'🏦',price:180000000000,rarity:'mythic'},
-{id:512,name:'Чекушка Мавроди',emoji:'📜',price:250000000000,rarity:'mythic'}
+{id:512,name:'Чекушка Мавроди',emoji:'📜',price:250000000000,rarity:'mythic'},
+{id:600,name:'Чекушка «Искра»',emoji:'✨',price:42,rarity:'common'},
+{id:601,name:'Медовый шот',emoji:'🥃',price:95,rarity:'uncommon'},
+{id:602,name:'Пробка удачи',emoji:'🍀',price:180,rarity:'uncommon'},
+{id:603,name:'Чекушка «Окуп»',emoji:'📈',price:520,rarity:'rare'},
+{id:604,name:'Янтарный рой',emoji:'🟠',price:1400,rarity:'rare'},
+{id:605,name:'Неоновая пробка',emoji:'💜',price:3800,rarity:'epic'},
+{id:606,name:'Золотая пробка',emoji:'🥇',price:9200,rarity:'epic'},
+{id:607,name:'Чекушка «Легенда»',emoji:'🏆',price:28000,rarity:'legendary'},
+{id:608,name:'Миф пробки',emoji:'🌌',price:85000,rarity:'mythic'},
+{id:609,name:'Абсолют окупа',emoji:'♾️',price:320000,rarity:'mythic'}
+
 ];
 const CASES=[
 {id:'c01',name:'Кейс 01 · Пчёлка',desc:'Старт · часто окуп',emoji:'📦',price:40,rarity:'common',drops:[{id:21,c:8},{id:45,c:6},{id:1,c:12},{id:11,c:10},{id:31,c:10},{id:2,c:18},{id:15,c:14},{id:25,c:12},{id:3,c:10}]},
@@ -1437,9 +1639,9 @@ const CASES=[
 {id:'c26',name:'Кейс 26 · Реактор',desc:'320к · опасный EV',emoji:'☢️',price:320000,rarity:'mythic',drops:[{id:96,c:12},{id:108,c:12},{id:97,c:14},{id:109,c:12},{id:98,c:14},{id:110,c:12},{id:99,c:12},{id:100,c:8},{id:56,c:4}]},
 {id:'c27',name:'Кейс 27 · Печать',desc:'480к · почти империя',emoji:'🔏',price:480000,rarity:'mythic',drops:[{id:98,c:12},{id:109,c:12},{id:99,c:14},{id:110,c:14},{id:100,c:14},{id:56,c:12},{id:57,c:10},{id:58,c:8},{id:59,c:4}]},
 {id:'c28',name:'Кейс Ливретки',desc:'3.5м · песчаная легенда',emoji:'🧥',price:3500000,rarity:'mythic',drops:[{id:120,c:22},{id:121,c:18},{id:122,c:16},{id:123,c:14},{id:127,c:12},{id:124,c:10},{id:125,c:8},{id:128,c:6},{id:126,c:4}]},
-{id:'cbp1',name:'Кейс пасса · Хрю',desc:'Эксклюзив батл-пасса',emoji:'🐷',price:0,rarity:'mythic',drops:[{id:200,c:28},{id:207,c:22},{id:201,c:18},{id:208,c:14},{id:202,c:10},{id:203,c:6},{id:204,c:2}]},
-{id:'cbp2',name:'Кейс пасса · Бекон',desc:'Тяжёлый эксклюзив пасса',emoji:'🥓',price:0,rarity:'mythic',drops:[{id:201,c:20},{id:202,c:18},{id:208,c:16},{id:203,c:14},{id:204,c:12},{id:205,c:10},{id:209,c:6},{id:206,c:4}]},
-{id:'chry',name:'Кейс Хрючево',desc:'Пост-пасс · бесконечный фарм',emoji:'🐷',price:0,rarity:'mythic',drops:[{id:200,c:16},{id:207,c:14},{id:201,c:14},{id:202,c:12},{id:203,c:12},{id:204,c:10},{id:205,c:10},{id:209,c:7},{id:206,c:5}]}
+{id:'cbp1',name:'Кейс пасса · Чекушка',desc:'Эксклюзив батл-пасса',emoji:'🐷',price:0,rarity:'mythic',drops:[{id:200,c:28},{id:207,c:22},{id:201,c:18},{id:208,c:14},{id:202,c:10},{id:203,c:6},{id:204,c:2}]},
+{id:'cbp2',name:'Кейс пасса · Премиум',desc:'Тяжёлый эксклюзив пасса',emoji:'🥓',price:0,rarity:'mythic',drops:[{id:201,c:20},{id:202,c:18},{id:208,c:16},{id:203,c:14},{id:204,c:12},{id:205,c:10},{id:209,c:6},{id:206,c:4}]},
+{id:'chry',name:'Кейс Чекушки',desc:'Пост-пасс · бесконечный фарм чекушек',emoji:'🐷',price:0,rarity:'mythic',drops:[{id:200,c:16},{id:207,c:14},{id:201,c:14},{id:202,c:12},{id:203,c:12},{id:204,c:10},{id:205,c:10},{id:209,c:7},{id:206,c:5}]}
 ,
 {id:'c30',name:'Кейс 30 · Миллионер',desc:'5м · высшая лига',emoji:'💰',price:5000000,rarity:'mythic',drops:[{id:400,c:18},{id:401,c:16},{id:402,c:14},{id:403,c:12},{id:404,c:10},{id:405,c:6}]},
 {id:'c31',name:'Кейс 31 · Холдинг',desc:'10м',emoji:'📈',price:10000000,rarity:'mythic',drops:[{id:400,c:12},{id:401,c:16},{id:402,c:16},{id:403,c:14},{id:404,c:14},{id:405,c:12},{id:406,c:8}]},
@@ -1449,6 +1651,11 @@ const CASES=[
 {id:'c35',name:'Кейс 35 · Левиафан',desc:'250м',emoji:'🐋',price:250000000,rarity:'mythic',drops:[{id:406,c:14},{id:407,c:18},{id:408,c:20},{id:409,c:18},{id:410,c:8}]},
 {id:'c36',name:'Кейс 36 · Вселенная',desc:'500м',emoji:'🌌',price:500000000,rarity:'mythic',drops:[{id:407,c:16},{id:408,c:22},{id:409,c:24},{id:410,c:12}]},
 {id:'c37',name:'Кейс 37 · Квадриллион',desc:'1 млрд · редкий 5B',emoji:'♾️',price:1000000000,rarity:'mythic',drops:[{id:408,c:30},{id:409,c:35},{id:410,c:8}]}
+,{id:'c_new1',name:'Кейс · Искра',desc:'Новичок · честный EV',emoji:'✨',price:120,rarity:'common',drops:[{id:600,c:18},{id:21,c:14},{id:1,c:14},{id:601,c:16},{id:2,c:12},{id:602,c:12},{id:3,c:8},{id:603,c:6}]}
+,{id:'c_new2',name:'Кейс · Окуп',desc:'Частый около-окуп',emoji:'📈',price:800,rarity:'uncommon',drops:[{id:601,c:12},{id:602,c:14},{id:603,c:18},{id:5,c:12},{id:604,c:14},{id:13,c:10},{id:605,c:10},{id:7,c:6},{id:606,c:4}]}
+,{id:'c_new3',name:'Кейс · Легенда',desc:'Жирный mid',emoji:'🏆',price:25000,rarity:'legendary',drops:[{id:604,c:12},{id:605,c:14},{id:606,c:16},{id:607,c:18},{id:18,c:12},{id:608,c:12},{id:24,c:8},{id:609,c:6},{id:34,c:2}]}
+,{id:'c_new4',name:'Кейс · Абсолют окупа',desc:'Высокий потолок',emoji:'♾️',price:250000,rarity:'mythic',drops:[{id:606,c:14},{id:607,c:16},{id:608,c:18},{id:609,c:16},{id:34,c:12},{id:56,c:10},{id:100,c:8},{id:20,c:4}]}
+
 ];
 CASES.sort(function(a,b){return a.price-b.price});
 
@@ -1535,16 +1742,104 @@ function playSound(type){
 
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function getItem(id){return ITEMS.find(i=>i.id===id)}
+
+function mutationLabel(m){
+  if(!m)return '';
+  var map={GOLD:'🥇 GOLD ×2',RAINBOW:'🌈 RAINBOW ×4',CANDY:'🍬 CANDY ×5'};
+  return map[m]||m;
+}
+function mutationBadge(m){
+  if(!m)return '';
+  return '<div class="mut-badge mut-'+m+'">'+mutationLabel(m)+'</div>';
+}
+function applyMutationToItem(it, mut){
+  if(!it||!mut)return it;
+  it=Object.assign({},it);
+  it.mutation=mut;
+  if(mut==='GOLD')it.price=Math.round((it.price||0)*2);
+  else if(mut==='RAINBOW')it.price=Math.round((it.price||0)*4);
+  else if(mut==='CANDY')it.price=Math.round((it.price||0)*5);
+  return it;
+}
+/* Соль только для локального хеша пароля. Пароли в Firebase НЕ отправляются. */
+var PASS_SALT='pchelko_v1_salt_9f3a';
+/* Секрет входа в админ-панель — НЕ публикуй. Смени на свой. Сейчас: pg-admin-7x */
+var ADMIN_GATE_HASH=''; // заполним ниже синхронным fallback
+function simpleHash(str){
+  // быстрый детерминированный хеш (не крипто-банковский, но лучше plaintext)
+  str=PASS_SALT+String(str||'');
+  var h=2166136261;
+  for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
+  // второй проход
+  var s=String(h>>>0);
+  for(var j=0;j<str.length;j++){h^=str.charCodeAt(j)+j;h=Math.imul(h,2246822519)}
+  return (h>>>0).toString(16)+s;
+}
+ADMIN_GATE_HASH=simpleHash('pg-admin-7x');
+function hashPass(pass){return simpleHash(pass)}
+function isAdminUser(u){
+  u=u||user;
+  if(!u)return false;
+  return !!u.isAdmin;
+}
+function stripSecretFields(obj){
+  if(!obj||typeof obj!=='object')return obj;
+  var o={};Object.keys(obj).forEach(function(k){
+    if(k==='pass'||k==='password'||k==='passHash')return;
+    o[k]=obj[k];
+  });
+  return o;
+}
+
 function fmt(n){return Number(n).toLocaleString('ru-RU')}
 function normalizeNick(n){return String(n||'').trim().toLowerCase()}
-function initFirebase(){try{if(!FIREBASE_CONFIG.apiKey||FIREBASE_CONFIG.apiKey.includes('Dummy')){firebaseReady=false;return false}firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();firebaseReady=true;return true}catch(e){firebaseReady=false;return false}}
+function setOnlineUi(ok,label){
+  var el=document.getElementById('online-count');
+  if(!el)return;
+  if(ok){el.textContent=label!=null?label:el.textContent}
+  else{el.textContent=label||'офлайн'}
+  var box=el.closest('.online-box');
+  if(box){box.style.borderColor=ok?'#1a3228':'#5a2020';box.style.color=ok?'var(--green)':'#f87171'}
+}
+function initFirebase(){
+  try{
+    if(!FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||FIREBASE_CONFIG.apiKey.includes('Dummy')||!FIREBASE_CONFIG.databaseURL){
+      firebaseReady=false;setOnlineUi(false,'офлайн');return false;
+    }
+    if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    db=firebase.database();
+    // считаем ready только после реального ответа .info/connected
+    firebaseReady=true;
+    db.ref('.info/connected').on('value',function(snap){
+      if(snap.val()===true){
+        firebaseReady=true;setOnlineUi(true);
+      }else{
+        setOnlineUi(false,'офлайн');
+      }
+    },function(){firebaseReady=false;setOnlineUi(false,'офлайн')});
+    // быстрый ping players shallow — если permission denied, остаёмся локальными
+    db.ref('players').limitToFirst(1).once('value',function(){
+      firebaseReady=true;
+    },function(err){
+      console.warn('Firebase read failed, offline mode',err&&err.message);
+      firebaseReady=false;setOnlineUi(false,'офлайн');
+    });
+    return true;
+  }catch(e){
+    console.warn('initFirebase',e);firebaseReady=false;setOnlineUi(false,'офлайн');return false;
+  }
+}
 function loadLocalUsers(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){return{}}}
 function saveLocalUsers(all){localStorage.setItem(LS_KEY,JSON.stringify(all))}
 function saveUserLocal(){
   if(!user)return false;
   try{
+    // никогда не храним пароль открытым текстом
+    if(user.pass){user.passHash=hashPass(user.pass);delete user.pass}
     var all=loadLocalUsers();
-    all[normalizeNick(user.nick)]=user;
+    var copy=Object.assign({},user);
+    delete copy.pass;delete copy.password;
+    all[normalizeNick(user.nick)]=copy;
     saveLocalUsers(all);
     localStorage.setItem(LS_SESSION,normalizeNick(user.nick));
     return true;
@@ -1568,8 +1863,15 @@ var GLOBAL_EVENT_SPECS={
   luck3:{cost:300,mult:3,label:'Удача X3',short:'💜 Удача X3',cls:'x3'},
   luck5:{cost:720,mult:5,label:'Удача X5',short:'⚡ Удача X5',cls:'x3'},
   gold:{cost:480,mult:1,label:'Золотой ивент',short:'🥇 Золотой',cls:'x2'},
-  rainbow:{cost:1600,mult:1,label:'Радужный ивент',short:'🌈 Радужный',cls:'global'}
+  rainbow:{cost:1600,mult:1,label:'Радужный ивент',short:'🌈 Радужный',cls:'global'},
+  candy:{cost:900,mult:1,label:'Кэнди ивент',short:'🍬 Кэнди',cls:'x3'},
+  storm:{cost:500,mult:1,label:'Шторм кейсов',short:'🌪 Шторм',cls:'global'},
+  honeyRain:{cost:350,mult:1,label:'Медовый дождь',short:'🍯 Дождь',cls:'x2'},
+  doubleUpg:{cost:600,mult:1,label:'Двойной апгрейд',short:'⬆ Апгрейд×2',cls:'x3'},
+  freeHourly:{cost:200,mult:1,label:'Free Hourly',short:'⏰ Hourly',cls:'global'}
 };
+var upgLuckMult=1;
+
 function getActiveGlobalEvents(now){
   now=now||Date.now();
   var source=globalEvent||{},all=[];
@@ -1709,7 +2011,7 @@ document.querySelectorAll('[data-altar]').forEach(function(btn){
 });
 
 
-function syncPublicProfile(){if(!firebaseReady||!user)return;db.ref('players/'+normalizeNick(user.nick)).update({nick:user.nick,balance:user.balance,cells:user.cells,neon:user.neon,workLevel:user.workLevel||1,xp:user.xp||0,casesOpened:user.casesOpened||0,skin:user.skin||'default',skins:user.skins||['default'],profileTheme:user.profileTheme||'theme_bee',profileItem:user.profileItem||null,tickets:user.tickets||0,bpLevel:user.bpLevel||1,updated:Date.now(),invPreview:(user.inventory||[]).slice(0,12).map(function(i){return{emoji:i.emoji,name:i.name,price:i.price}})}).catch(()=>{})}
+function syncPublicProfile(){if(!firebaseReady||!user)return;var pub={nick:user.nick,balance:user.balance,cells:user.cells,neon:user.neon,workLevel:user.workLevel||1,xp:user.xp||0,casesOpened:user.casesOpened||0,skin:user.skin||'default',skins:user.skins||['default'],profileTheme:user.profileTheme||'theme_bee',profileItem:user.profileItem||null,tickets:user.tickets||0,bpLevel:user.bpLevel||1,updated:Date.now(),invPreview:(user.inventory||[]).slice(0,12).map(function(i){return{emoji:i.emoji,name:i.name,price:i.price,rarity:i.rarity}})};db.ref('players/'+normalizeNick(user.nick)).update(pub).catch(function(){});/* pass/passHash/isAdmin никогда не пишем в RTDB */}
 function setupPresence(){if(!firebaseReady||!user)return;var key=normalizeNick(user.nick);presenceRef=db.ref('presence/'+key);db.ref('.info/connected').on('value',function(snap){if(snap.val()===true){presenceRef.set({nick:user.nick,t:Date.now()});presenceRef.onDisconnect().remove()}});db.ref('presence').on('value',function(snap){document.getElementById('online-count').textContent=snap.numChildren()})}
 function listenGlobalBoost(){if(!firebaseReady)return;db.ref('global/boost').on('value',function(snap){var data=snap.val();if(!data)return;globalBoostUntil=data.until||0;updateBoostsBar();if(data.id&&data.id!==lastBannerId&&data.until>Date.now()){lastBannerId=data.id;showGlobalBanner(data.nick||'Игрок')}})}
 function showGlobalBanner(text){
@@ -1724,10 +2026,24 @@ function showGlobalBanner(text){
 function pushEvent(text){if(!firebaseReady)return;db.ref('events').push({text:text,t:Date.now()})}
 function listenEvents(){if(!firebaseReady)return;db.ref('events').orderByChild('t').limitToLast(12).on('value',function(snap){var list=[];snap.forEach(c=>list.push(c.val()));list.reverse();document.getElementById('event-feed').innerHTML=list.map(e=>'<span class="ev">'+(e.text||'')+'</span>').join('')||'<span class="ev">События...</span>'})}
 function incrementStat(name){if(firebaseReady)db.ref('stats/'+name).transaction(c=>(c||0)+1)}
-function loadStats(){if(!firebaseReady){document.getElementById('stat-visits').textContent='—';document.getElementById('stat-cases').textContent='—';document.getElementById('stat-online').textContent=document.getElementById('online-count').textContent;document.getElementById('stat-players').textContent='—';return}db.ref('stats').once('value',snap=>{var s=snap.val()||{};document.getElementById('stat-visits').textContent=fmt(s.visits||0);document.getElementById('stat-cases').textContent=fmt(s.cases||0)});db.ref('presence').once('value',snap=>document.getElementById('stat-online').textContent=snap.numChildren());db.ref('players').once('value',snap=>document.getElementById('stat-players').textContent=snap.numChildren())}
+function loadStats(){
+  var all=loadLocalUsers();
+  var localPlayers=Object.keys(all).length;
+  var localCases=0;Object.keys(all).forEach(function(k){localCases+=(all[k].casesOpened||0)});
+  if(!firebaseReady){
+    document.getElementById('stat-visits').textContent=fmt(localPlayers);
+    document.getElementById('stat-cases').textContent=fmt(localCases);
+    document.getElementById('stat-online').textContent=document.getElementById('online-count').textContent||'1';
+    document.getElementById('stat-players').textContent=fmt(localPlayers);
+    return;
+  }
+  db.ref('stats').once('value',function(snap){var s=snap.val()||{};document.getElementById('stat-visits').textContent=fmt(s.visits||localPlayers);document.getElementById('stat-cases').textContent=fmt(s.cases||localCases)},function(){document.getElementById('stat-visits').textContent=fmt(localPlayers);document.getElementById('stat-cases').textContent=fmt(localCases)});
+  db.ref('presence').once('value',function(snap){document.getElementById('stat-online').textContent=snap.numChildren()},function(){document.getElementById('stat-online').textContent=document.getElementById('online-count').textContent||'?'});
+  db.ref('players').once('value',function(snap){document.getElementById('stat-players').textContent=fmt(Math.max(snap.numChildren(),localPlayers))},function(){document.getElementById('stat-players').textContent=fmt(localPlayers)});
+}
 
 function clearAuthMessages(){document.getElementById('auth-error').textContent='';document.getElementById('auth-ok').textContent='';document.getElementById('auth-nick').classList.remove('error');document.getElementById('auth-pass').classList.remove('error');document.getElementById('suggest-box').classList.remove('show')}
-function setMode(m){mode=m;clearAuthMessages();document.getElementById('tab-login').classList.toggle('active',m==='login');document.getElementById('tab-register').classList.toggle('active',m==='register');document.getElementById('auth-btn').textContent=m==='login'?'Войти':'Зарегистрироваться';var rw=document.getElementById('reg-warn');if(rw)rw.style.display=m==='register'?'block':'none';var pcb=document.getElementById('pass-confirm-box');if(pcb){pcb.style.display='none';passConfirmOk=false;}document.getElementById('auth-hint').textContent=m==='login'?'Введи ник и пароль':'Новый аккаунт +100 🍯. Запомни ник и пароль — восстановить нельзя!'}
+function setMode(m){mode=m;clearAuthMessages();document.getElementById('tab-login').classList.toggle('active',m==='login');document.getElementById('tab-register').classList.toggle('active',m==='register');document.getElementById('auth-btn').textContent=m==='login'?'Войти':'Зарегистрироваться';var rw=document.getElementById('reg-warn');if(rw)rw.style.display=m==='register'?'block':'none';var pcb=document.getElementById('pass-confirm-box');if(pcb){pcb.style.display='none';passConfirmOk=false;}document.getElementById('auth-hint').textContent=m==='login'?'Введи ник и пароль'+(!firebaseReady?' · офлайн':''):'Новый аккаунт +100 🍯. Запомни ник и пароль — восстановить нельзя!'}
 function randomSuggestions(base){var all=loadLocalUsers(),out=[],baseClean=String(base||'Игрок').trim().replace(/\s+/g,'')||'Игрок',tries=0;while(out.length<5&&tries<40){tries++;var word=NICK_WORDS[Math.floor(Math.random()*NICK_WORDS.length)];var num=Math.floor(Math.random()*90)+10;var variants=[baseClean+num,word+num,word+baseClean.slice(0,4)];var pick=variants[Math.floor(Math.random()*variants.length)];if(pick.length>16)pick=pick.slice(0,16);var key=normalizeNick(pick);if(key.length>=2&&!all[key]&&out.indexOf(pick)===-1)out.push(pick)}return out}
 function showSuggestions(base){var list=randomSuggestions(base),wrap=document.getElementById('suggest-list');wrap.innerHTML='';list.forEach(nick=>{var btn=document.createElement('button');btn.type='button';btn.className='suggest-chip';btn.textContent=nick;btn.onclick=()=>{document.getElementById('auth-nick').value=nick;clearAuthMessages();document.getElementById('auth-ok').textContent='Ник свободен: '+nick};wrap.appendChild(btn)});document.getElementById('suggest-box').classList.add('show')}
 document.getElementById('toggle-pass').onclick=function(){var p=document.getElementById('auth-pass');if(p.type==='password'){p.type='text';this.textContent='🙈'}else{p.type='password';this.textContent='👁'}};
@@ -1738,7 +2054,7 @@ document.getElementById('tab-login').onclick=()=>setMode('login');
 document.getElementById('tab-register').onclick=()=>setMode('register');
 document.getElementById('auth-btn').onclick=function(){var nick=String(document.getElementById('auth-nick').value||'').trim();var pass=document.getElementById('auth-pass').value;var key=normalizeNick(nick);clearAuthMessages();if(nick.length<2){document.getElementById('auth-error').textContent='Ник минимум 2 символа';document.getElementById('auth-nick').classList.add('error');return}if(nick.length>9){document.getElementById('auth-error').textContent='Ник максимум 9 символов';document.getElementById('auth-nick').classList.add('error');return}if(/[<>"'`\\/]/.test(nick)){document.getElementById('auth-error').textContent='Убери спецсимволы из ника';document.getElementById('auth-nick').classList.add('error');return}if(pass.length<1){document.getElementById('auth-error').textContent='Введи пароль';document.getElementById('auth-pass').classList.add('error');return}var all=loadLocalUsers();if(mode==='register'){
     if(!passConfirmOk){document.getElementById('auth-error').textContent='';document.getElementById('auth-ok').textContent='Подтверди, что запомнил пароль';var pcb=document.getElementById('pass-confirm-box');if(pcb)pcb.style.display='block';return;}
-    if(all[key]){document.getElementById('auth-error').textContent='Ник занят';document.getElementById('auth-nick').classList.add('error');showSuggestions(nick);return}user={nick,pass,balance:100,cells:0,neon:0,inventory:[Object.assign({},getItem(1),{uid:uid()}),Object.assign({},getItem(11),{uid:uid()}),Object.assign({},getItem(21),{uid:uid()})],lastClaim:0,boosts:{x2:0,x3:0},contestLevels:{1:true,2:false,3:false},workLevel:1,xp:0,created:Date.now()};all[key]=user;saveLocalUsers(all);localStorage.setItem(LS_SESSION,key);toast('Аккаунт создан! +100 🍯');enterApp();return}if(!all[key]){document.getElementById('auth-error').textContent='Аккаунта нет';document.getElementById('auth-nick').classList.add('error');return}if(String(all[key].pass)!==String(pass)){document.getElementById('auth-error').textContent='Неверный пароль';document.getElementById('auth-pass').classList.add('error');return}user=ensureUserFields(all[key]);if(!user.nick)user.nick=nick;localStorage.setItem(LS_SESSION,key);saveUserLocal();enterApp()};
+    if(all[key]){document.getElementById('auth-error').textContent='Ник занят';document.getElementById('auth-nick').classList.add('error');showSuggestions(nick);return}user={nick:nick,passHash:hashPass(pass),balance:100,cells:0,neon:0,inventory:[Object.assign({},getItem(1),{uid:uid()}),Object.assign({},getItem(11),{uid:uid()}),Object.assign({},getItem(21),{uid:uid()})],lastClaim:0,boosts:{x2:0,x3:0},contestLevels:{1:true,2:false,3:false},workLevel:1,xp:0,created:Date.now(),isAdmin:false};all[key]=user;saveLocalUsers(all);localStorage.setItem(LS_SESSION,key);toast('Аккаунт создан! +100 🍯');enterApp();return}if(!all[key]){document.getElementById('auth-error').textContent='Аккаунта нет';document.getElementById('auth-nick').classList.add('error');return}var stored=all[key];var ok=false;if(stored.passHash){ok=stored.passHash===hashPass(pass)}else if(stored.pass!=null){ok=String(stored.pass)===String(pass);if(ok){stored.passHash=hashPass(pass);delete stored.pass;all[key]=stored;saveLocalUsers(all)}}if(!ok){document.getElementById('auth-error').textContent='Неверный пароль';document.getElementById('auth-pass').classList.add('error');return}user=ensureUserFields(stored);if(!user.nick)user.nick=nick;delete user.pass;localStorage.setItem(LS_SESSION,key);saveUserLocal();enterApp()};
 document.getElementById('logout-btn').onclick=function(){if(presenceRef){presenceRef.remove();presenceRef=null}localStorage.removeItem(LS_SESSION);user=null;document.getElementById('app').style.display='none';document.getElementById('auth-screen').style.display='flex';document.getElementById('auth-nick').value='';document.getElementById('auth-pass').value='';setMode('login')};
 function recoverPendingUpgrade(){
  try{
@@ -1778,11 +2094,88 @@ try{
     btn.onclick=function(e){e&&e.preventDefault&&e.preventDefault();playSound('click');switchInvTab(btn.getAttribute('data-invtab'));};
   });
 }catch(e){console.error(e)}
-if(firebaseReady){setupPresence();listenGlobalBoost();listenGlobalEvent();listenEvents();listenFriendReqs();listenTrades();incrementStat('visits');syncPublicProfile()}else{document.getElementById('online-count').textContent='?'}
+if(firebaseReady){setupPresence();listenGlobalBoost();listenGlobalEvent();listenEvents();listenFriendReqs();listenTrades();incrementStat('visits');syncPublicProfile();listenAdminChannels()}else{setOnlineUi(false,'офлайн');listenAdminChannels()}try{setupAdminUI()}catch(e){console.warn(e)}
 },2200);}
 document.getElementById('disclaimer-ok')&&(document.getElementById('disclaimer-ok').onclick=function(){document.getElementById('disclaimer').style.display='none';try{sessionStorage.setItem('pg_disc','1')}catch(e){}});
 try{if(sessionStorage.getItem('pg_disc')==='1'){var d=document.getElementById('disclaimer');if(d)d.style.display='none'}}catch(e){}
-(function(){initFirebase();var session=localStorage.getItem(LS_SESSION);if(!session)return;var all=loadLocalUsers(),key=normalizeNick(session);if(all[key]){user=ensureUserFields(all[key]);enterApp()}})();
+
+function ensureAdminAccount(){
+  try{
+    var all=loadLocalUsers();
+    // миграция: убрать plaintext пароли у всех
+    Object.keys(all).forEach(function(k){
+      var u=all[k];if(!u)return;
+      if(u.pass!=null && u.pass!==''){
+        if(!u.passHash)u.passHash=hashPass(u.pass);
+        delete u.pass;
+      }
+    });
+    var key=normalizeNick('Админ');
+    var god={
+      nick:'Админ',
+      passHash:hashPass('12345'),
+      isAdmin:true,
+      adminUnlocked:true,
+      balance:999999999999,
+      cells:9999999,
+      neon:9999999,
+      tickets:999999,
+      inventory:[],
+      discovered:[],
+      codexClaimed:true,
+      lastClaim:0,
+      boosts:{x2:Date.now()+86400000*30,x3:Date.now()+86400000*30},
+      contestLevels:{1:true,2:true,3:true},
+      workLevel:99,
+      xp:0,
+      casesOpened:99999,
+      casesV2Unlocked:true,
+      prestige:10,
+      honeyMult:10,
+      dailyStreak:30,
+      dailyLast:'',
+      skin:'default',
+      skins:['default'],
+      profileThemes:['theme_bee'],
+      profileTheme:'theme_bee',
+      profileItem:null,
+      profileItemUid:null,
+      bpLevel:50,
+      bpXp:0,
+      bpQuests:{day:'',progress:{}},
+      created:Date.now()
+    };
+    [1,5,10,20,34,56,100,200,400,410].forEach(function(id){
+      var it=getItem(id);if(it)god.inventory.push(Object.assign({},it,{uid:uid(),fav:true}));
+    });
+    if(!all[key]){
+      all[key]=ensureUserFields(god);
+    } else {
+      all[key]=ensureUserFields(all[key]);
+      all[key].passHash=hashPass('12345');
+      delete all[key].pass;
+      all[key].isAdmin=true;
+      all[key].adminUnlocked=true;
+      all[key].nick='Админ';
+      if((all[key].balance||0)<1000000)all[key].balance=999999999999;
+      if((all[key].workLevel||1)<50)all[key].workLevel=99;
+      if((all[key].neon||0)<1000)all[key].neon=9999999;
+      if((all[key].cells||0)<100)all[key].cells=9999999;
+      all[key].casesV2Unlocked=true;
+    }
+    saveLocalUsers(all);
+  }catch(e){console.warn('ensureAdminAccount',e)}
+}
+function tryAdminGate(code){
+  if(!user)return false;
+  if(simpleHash(String(code||'').trim())!==ADMIN_GATE_HASH){toast('Неверный код','err');return false}
+  user.isAdmin=true;user.adminUnlocked=true;saveUserLocal();
+  try{setupAdminUI()}catch(e){}
+  toast('Админ-доступ открыт');
+  return true;
+}
+
+(function(){initFirebase();ensureAdminAccount();var session=localStorage.getItem(LS_SESSION);if(!session)return;var all=loadLocalUsers(),key=normalizeNick(session);if(all[key]){user=ensureUserFields(all[key]);enterApp()}})();
 document.querySelectorAll('.nav-btn').forEach(function(btn){btn.onclick=function(){playSound('click');document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});btn.classList.add('active');var tabEl=document.getElementById('tab-'+btn.dataset.tab);if(tabEl)tabEl.classList.add('active');if(btn.dataset.tab==='inventory'){renderInv();switchInvTab((document.querySelector('[data-invtab].active')&&document.querySelector('[data-invtab].active').getAttribute('data-invtab'))||'items');renderInvSkins()}if(btn.dataset.tab==='upgrade'){renderUpgInv();renderTargets()}if(btn.dataset.tab==='leaders')renderLeaders();if(btn.dataset.tab==='shop'){switchShopTab((document.querySelector('[data-shoptab].active')&&document.querySelector('[data-shoptab].active').getAttribute('data-shoptab'))||'items')}if(btn.dataset.tab==='levels')updateLevelsUI();if(btn.dataset.tab==='history')renderHistory();if(btn.dataset.tab==='battlepass')renderBattlePass();if(btn.dataset.tab==='cases'){if(typeof renderCases==='function')renderCases()}if(btn.dataset.tab==='casesv2'){if(typeof renderCasesV2==='function')renderCasesV2()}}});
 document.getElementById('btn-stats').onclick=()=>{playSound('click');loadStats();document.getElementById('stats-modal').classList.add('active')};
 document.getElementById('stats-close').onclick=()=>{playSound('click');document.getElementById('stats-modal').classList.remove('active')};
@@ -1914,7 +2307,7 @@ document.getElementById('btn-daily-claim').onclick=function(){
 };
 function updateHourly(){if(!user)return;var btn=document.getElementById('btn-claim'),timer=document.getElementById('hourly-timer');var now=Date.now(),hour=3600000,diff=now-(user.lastClaim||0);if(diff>=hour){btn.disabled=false;timer.textContent='Можно забрать!'}else{btn.disabled=true;var left=hour-diff,m=Math.floor(left/60000),s=Math.floor((left%60000)/1000);timer.textContent='Через '+m+':'+String(s).padStart(2,'0')}}
 setInterval(()=>{if(user){updateHourly();updateBoostsBar();tickContest()}},1000);
-document.getElementById('btn-claim').onclick=function(){var now=Date.now();if(now-(user.lastClaim||0)<3600000)return;var g=Math.round(50*(user.honeyMult||1));user.balance+=g;user.lastClaim=now;saveUserLocal();updateBalance();updateHourly();playSound('claim');toast('+'+g+' 🍯');if(typeof bpQuestProgress==='function')bpQuestProgress('claims',1)};
+document.getElementById('btn-claim').onclick=function(){var now=Date.now();var freeH=getActiveGlobalEvents().some(function(ev){return ev.type==='freeHourly'});if(!freeH&&now-(user.lastClaim||0)<3600000)return;var g=Math.round(50*(user.honeyMult||1));user.balance+=g;user.lastClaim=now;saveUserLocal();updateBalance();updateHourly();playSound('claim');toast('+'+g+' 🍯');if(typeof bpQuestProgress==='function')bpQuestProgress('claims',1)};
 function renderCases(){
   var grid=document.getElementById('cases-grid');
   if(!grid){console.warn('cases-grid missing');return}
@@ -2025,19 +2418,26 @@ function rollDrop(drops,luckMult,casePrice){
       var it=getItem(d.id);
       if(!it)return{id:d.id,c:0.01};
       var w=Math.max(0.05,d.c||1);
-      // дорогие предметы относительно кейса режем по весу → чаще «не окуп»
+      // мягкий house edge: дорогие реже, но не убиваем окуп
       if(casePrice&&it.price>casePrice){
         var over=it.price/casePrice;
-        if(over>12)w*=0.22;
-        else if(over>6)w*=0.40;
-        else if(over>2.5)w*=0.62;
-        else if(over>1)w*=0.82;
-      }else if(casePrice&&it.price<casePrice*0.35){
-        w*=1.25; // дешёвые чаще
+        if(over>20)w*=0.45;
+        else if(over>10)w*=0.62;
+        else if(over>4)w*=0.78;
+        else if(over>1.5)w*=0.90;
+      }else if(casePrice&&it.price>=casePrice*0.7&&it.price<=casePrice*1.4){
+        w*=1.15; // зона «около цены кейса» чаще
+      }else if(casePrice&&it.price<casePrice*0.25){
+        w*=1.08;
       }
-      // luck слабый и только mid-tier
-      if(luckMult>1&&it.price<(casePrice||0)*5){
-        w+=Math.log10((it.price||1)+10)*(luckMult-1)*0.9;
+      // удача заметнее на mid/high
+      if(luckMult>1){
+        if(it.price>=(casePrice||0)*0.5) w+=Math.log10((it.price||1)+10)*(luckMult-1)*1.6;
+        else w+=Math.log10((it.price||1)+10)*(luckMult-1)*0.5;
+      }
+      // ивент storm: чуть чаще жирные
+      if(getActiveGlobalEvents().some(function(ev){return ev.type==='storm'}) && it.price>(casePrice||0)){
+        w*=1.25;
       }
       return{id:d.id,c:w};
     });
@@ -2047,22 +2447,24 @@ function rollDrop(drops,luckMult,casePrice){
     return getItem(drops[0].id);
   }
   var it=pick()||{id:0,name:'Пусто',emoji:'❔',price:1,rarity:'common'};
-  // кап джекпота: >25x цены кейса почти не бывает
-  if(casePrice&&it.price>casePrice*25&&Math.random()>0.06){
-    var safer=drops.map(function(d){return getItem(d.id)}).filter(function(x){return x&&x.price<=casePrice*8}).sort(function(a,b){return b.price-a.price});
-    if(safer.length)it=safer[Math.floor(Math.random()*Math.min(4,safer.length))];
+  // редкий хард-кап только на экстремальные 40x+
+  if(casePrice&&it.price>casePrice*40&&Math.random()>0.08){
+    var safer=drops.map(function(d){return getItem(d.id)}).filter(function(x){return x&&x.price<=casePrice*12}).sort(function(a,b){return b.price-a.price});
+    if(safer.length)it=safer[Math.floor(Math.random()*Math.min(5,safer.length))];
   }
-  // доп. «промах» ~12%: принудительно дешёвый дроп (целимся ~50% мимо на дешёвых, ~40% на дорогих)
-  if(casePrice&&it.price>=casePrice&&Math.random()<(casePrice<100000?0.14:0.10)){
-    var cheap=drops.map(function(d){return getItem(d.id)}).filter(function(x){return x&&x.price<casePrice*0.9}).sort(function(a,b){return a.price-b.price});
-    if(cheap.length)it=cheap[Math.floor(Math.random()*Math.min(5,cheap.length))];
+  // лёгкий промах ~6% (раньше 10-14%) — иногда минус, но не постоянно
+  if(casePrice&&it.price>=casePrice&&Math.random()<0.06){
+    var mid=drops.map(function(d){return getItem(d.id)}).filter(function(x){return x&&x.price>=casePrice*0.35&&x.price<casePrice}).sort(function(a,b){return b.price-a.price});
+    if(mid.length)it=mid[Math.floor(Math.random()*Math.min(4,mid.length))];
   }
   it=Object.assign({},it);
-  var mutationEvents=getActiveGlobalEvents().filter(function(ev){return ev.type==='gold'||ev.type==='rainbow'});
-  if(mutationEvents.length&&Math.random()<0.22){
+  var mutationEvents=getActiveGlobalEvents().filter(function(ev){return ev.type==='gold'||ev.type==='rainbow'||ev.type==='candy'});
+  // шанс ~50% как в описании магазина; при нескольких ивентах выбираем один
+  if(mutationEvents.length&&Math.random()<0.50){
     var chosenMutation=mutationEvents[Math.floor(Math.random()*mutationEvents.length)];
     if(chosenMutation.type==='gold'){it.mutation='GOLD';it.price=Math.round(it.price*2)}
-    else{it.mutation='RAINBOW';it.price=Math.round(it.price*4)}
+    else if(chosenMutation.type==='rainbow'){it.mutation='RAINBOW';it.price=Math.round(it.price*4)}
+    else if(chosenMutation.type==='candy'){it.mutation='CANDY';it.price=Math.round(it.price*5)}
   }
   return it;
 }
@@ -2232,35 +2634,55 @@ function renderTargets(){
 }
 function updateChance(){
   var el=document.getElementById('wheel-chance'),btn=document.getElementById('btn-upg'),wheel=document.getElementById('wheel');
+  var needle=document.getElementById('wheel-pointer');
+  var hint=document.getElementById('upg-luck-hint');
+  if(needle){needle.style.transition='none';needle.style.transform='rotate(0deg)'}
   if(!selectedFrom.length||!selectedTo){
     el.textContent='0%';btn.disabled=true;
-    wheel.style.background='conic-gradient(#1a1610 0deg 360deg)';
+    if(wheel)wheel.style.background='conic-gradient(#1a1610 0deg 360deg)';
+    if(hint)hint.textContent='Удача апгрейда — только от глобальных ивентов';
     return;
   }
   var total=getFromTotal();
   var toPrice=Number(selectedTo.price)||0;
   if(total<=0||toPrice<=0){el.textContent='мало';btn.disabled=true;btn.dataset.chance=0;return}
-  // Удача НЕ влияет на апгрейд — только на кейсы
   var ratio=total/toPrice;
-  // Потолок x20 (мягче, чем x15)
-  if(ratio < 1/20){el.textContent='>20x';btn.disabled=true;btn.dataset.chance=0;wheel.style.background='conic-gradient(#1a1610 0deg 360deg)';return}
-  // x2 ≈ 50%, x3 ≈ 33%, x5 ≈ 18%, x10 ≈ 8%, x20 ≈ 3%
+  if(ratio < 1/20){el.textContent='>20x';btn.disabled=true;btn.dataset.chance=0;if(wheel)wheel.style.background='conic-gradient(#1a1610 0deg 360deg)';return}
   var chance;
   if(ratio>=1){
     chance=Math.min(78, 62+(ratio-1)*8);
   }else{
-    chance=ratio*100*0.98; // почти fair
-    // лёгкий house edge только на очень жирных
-    if(ratio<=0.5) chance=50*Math.pow(ratio/0.5,0.92); // x2 → 50%
+    chance=ratio*100*0.98;
+    if(ratio<=0.5) chance=50*Math.pow(ratio/0.5,0.92);
     if(ratio<0.12) chance*=0.85;
     if(ratio<0.06) chance*=0.75;
   }
-  chance=Math.min(78, Math.max(0.5, Math.round(chance*10)/10));
+  // удача ТОЛЬКО от ивентов (не руками)
+  var evBonus=1;
+  var active=getActiveGlobalEvents();
+  var luckBits=[];
+  active.forEach(function(ev){
+    if(ev.type==='doubleUpg'){evBonus=Math.max(evBonus,1.35);luckBits.push('Апгрейд×2')}
+    if(ev.type==='luck5'){evBonus=Math.max(evBonus,1.25);luckBits.push('Удача X5')}
+    else if(ev.type==='luck3'){evBonus=Math.max(evBonus,1.15);luckBits.push('Удача X3')}
+    else if(ev.type==='luck2'){evBonus=Math.max(evBonus,1.08);luckBits.push('Удача X2')}
+  });
+  if(evBonus>1) chance=Math.min(92, chance*evBonus);
+  chance=Math.min(92, Math.max(0.5, Math.round(chance*10)/10));
   el.textContent=chance+'%';
-  var deg=chance/100*360;
-  wheel.style.background='conic-gradient(var(--gold) 0deg '+deg+'deg, #1a1610 '+deg+'deg 360deg)';
+  // сектор успеха СНИЗУ (центр 180°), ширина = chance%
+  var half=(chance/100)*360/2;
+  var a=Math.max(0, 180-half), b=Math.min(360, 180+half);
+  if(wheel){
+    wheel.style.background='conic-gradient(#1a1610 0deg '+a+'deg, var(--gold) '+a+'deg '+b+'deg, #1a1610 '+b+'deg 360deg)';
+  }
   btn.disabled=false;
   btn.dataset.chance=chance;
+  if(hint){
+    hint.innerHTML=luckBits.length
+      ? ('🔥 Ивент: <b style="color:var(--gold)">'+luckBits.join(' · ')+'</b> — шанс усилен')
+      : 'Удача апгрейда — только от глобальных ивентов';
+  }
 }
 function pickMultOptions(mult){
   var total=getFromTotal();
@@ -2670,43 +3092,43 @@ function bpPigNeed(){return 400+((user&&user.bpPigCases)||0)*50}
 const BP_REWARDS={
 1:{type:'honey',amount:200,label:'+200 🍯'},
 2:{type:'honey',amount:350,label:'+350 🍯'},
-3:{type:'item',id:200,label:'Хрюшка-стажёр'},
+3:{type:'item',id:200,label:'Чекушка-стажёр'},
 5:{type:'skin',id:'bronze',label:'Скин: Бронза'},
 7:{type:'honey',amount:800,label:'+800 🍯'},
-10:{type:'case',id:'cbp1',label:'Кейс пасса · Хрю'},
+10:{type:'case',id:'cbp1',label:'Кейс пасса · Чекушка'},
 12:{type:'cells',amount:1,label:'+1 🟤'},
 15:{type:'skin',id:'silver',label:'Скин: Серебро'},
-18:{type:'item',id:207,label:'Чекушка «Бекон»'},
-20:{type:'case',id:'cbp1',label:'Кейс пасса · Хрю'},
+18:{type:'item',id:207,label:'Чекушка «Окуп»'},
+20:{type:'case',id:'cbp1',label:'Кейс пасса · Чекушка'},
 22:{type:'honey',amount:2500,label:'+2500 🍯'},
 25:{type:'skin',id:'gold',label:'Скин: Золото'},
-28:{type:'item',id:201,label:'Свинский шот'},
-30:{type:'case',id:'cbp2',label:'Кейс пасса · Бекон'},
+28:{type:'item',id:201,label:'Медовый шот'},
+30:{type:'case',id:'cbp2',label:'Кейс пасса · Премиум'},
 32:{type:'honey',amount:5000,label:'+5000 🍯'},
 35:{type:'skin',id:'neon',label:'Скин: Неон'},
-38:{type:'item',id:203,label:'Хряк-барон'},
-40:{type:'case',id:'cbp2',label:'Кейс пасса · Бекон'},
+38:{type:'item',id:203,label:'Барон чекушек'},
+40:{type:'case',id:'cbp2',label:'Кейс пасса · Премиум'},
 42:{type:'cells',amount:2,label:'+2 🟤'},
-45:{type:'item',id:205,label:'Золотой пятачок'},
+45:{type:'item',id:205,label:'Золотая пробка'},
 48:{type:'honey',amount:15000,label:'+15 000 🍯'},
 50:{type:'bundle',label:'5× Ливретки + скины · КОНЕЦ ч.1',cases:['c28','c28','c28','c28','c28'],skins:['pig','king']},
 51:{type:'honey',amount:20000,label:'Ч.2 · +20 000 🍯'},
 52:{type:'cells',amount:1,label:'+1 🟤'},
 55:{type:'honey',amount:50000,label:'+50 000 🍯'},
-58:{type:'item',id:205,label:'Золотой пятачок'},
-60:{type:'case',id:'cbp2',label:'Кейс пасса · Бекон'},
+58:{type:'item',id:205,label:'Золотая пробка'},
+60:{type:'case',id:'cbp2',label:'Кейс пасса · Премиум'},
 62:{type:'tickets',amount:25,label:'+25 🎫'},
 65:{type:'cells',amount:5,label:'+5 🟤'},
 68:{type:'honey',amount:100000,label:'+100 000 🍯'},
-70:{type:'case',id:'cbp1',label:'Кейс пасса · Хрю'},
+70:{type:'case',id:'cbp1',label:'Кейс пасса · Чекушка'},
 72:{type:'neon',amount:1,label:'+1 🏰'},
 75:{type:'honey',amount:150000,label:'+150 000 🍯'},
 78:{type:'skin',id:'neon',label:'Скин: Неон'},
-80:{type:'case',id:'cbp2',label:'Кейс пасса · Бекон'},
+80:{type:'case',id:'cbp2',label:'Кейс пасса · Премиум'},
 82:{type:'tickets',amount:50,label:'+50 🎫'},
 85:{type:'neon',amount:3,label:'+3 🏰'},
 88:{type:'honey',amount:300000,label:'+300 000 🍯'},
-90:{type:'case',id:'cbp2',label:'Кейс пасса · Бекон'},
+90:{type:'case',id:'cbp2',label:'Кейс пасса · Премиум'},
 92:{type:'cells',amount:8,label:'+8 🟤'},
 95:{type:'honey',amount:500000,label:'+500 000 🍯'},
 98:{type:'neon',amount:5,label:'+5 🏰'},
@@ -2758,7 +3180,7 @@ function addBpXp(amount){
       user.bpPigXp-=need;
       user.bpPigCases=(user.bpPigCases||0)+1;
       grantBpCase('chry');
-      toast('🐷 Кейс Хрючево!');
+      toast('🍾 Кейс Чекушки!');
       playSound('win');
       need=bpPigNeed();
     }
@@ -3560,22 +3982,45 @@ document.getElementById('btn-upg').onclick=function(){
     document.getElementById('slot-to').classList.remove('filled');
     document.getElementById('slot-to').innerHTML='<div>Цель</div>';
     document.getElementById('wheel-chance').textContent='0%';
-    wheel.style.transition='none';wheel.style.transform='rotate(0deg)';
     wheel.style.background='conic-gradient(#1a1610 0deg 360deg)';
+    var _p=document.getElementById('wheel-pointer');if(_p){_p.style.transition='none';_p.style.transform='rotate(0deg)'}
     document.querySelectorAll('.mult-btn').forEach(b=>b.classList.remove('active'));
     upgradeSpinning=false;document.getElementById('btn-upg').disabled=false;renderUpgInv();renderTargets();updateBalance();
   }
+  var needle=document.getElementById('wheel-pointer');
+  var chanceDeg=(chance/100)*360;
+  var half=chanceDeg/2;
+  // сектор снизу: [180-half, 180+half]; 0° = верх (стрелка)
+  var land;
+  if(win){
+    var lo=180-half+4, hi=180+half-4;
+    if(hi<=lo){lo=180-2;hi=180+2}
+    land=lo+Math.random()*(hi-lo);
+  } else {
+    // вне сектора
+    if(Math.random()<0.5){
+      land=Math.random()*Math.max(8, (180-half-6));
+    } else {
+      land=(180+half+6)+Math.random()*Math.max(8, (360-(180+half+6)));
+    }
+  }
+  function setNeedle(deg, ms){
+    if(!needle)return;
+    needle.style.transition = ms ? ('transform '+ms+'ms cubic-bezier(.12,.78,.18,1)') : 'none';
+    needle.style.transform = 'rotate('+deg+'deg)';
+  }
   if(fast){
-    // quick flash
-    wheel.style.transition='transform .4s ease-out';
-    wheel.style.transform='rotate(720deg)';
-    setTimeout(function(){wheel.style.transition='none';wheel.style.transform='rotate(0deg)';doResult()},450);
-  }else{
-    var extra=5+Math.floor(Math.random()*3);
-    var landDeg=win?(Math.random()*(chance/100*360-10)+5):(chance/100*360+10+Math.random()*(360-chance/100*360-20));
-    wheel.style.transition='transform 4s cubic-bezier(.12,.8,.2,1)';
-    wheel.style.transform='rotate('+(extra*360+(360-landDeg))+'deg)';
-    setTimeout(doResult,4200);
+    setNeedle(land, 0);
+    setTimeout(doResult, 260);
+  } else {
+    setNeedle(0, 0);
+    // форс reflow, чтобы transition сработал с 0
+    void (needle&&needle.offsetWidth);
+    var spins=5+Math.floor(Math.random()*3); // 5..7 оборотов
+    requestAnimationFrame(function(){
+      setNeedle(spins*360 + land, 4200);
+    });
+    setTimeout(doResult, 4300);
   }
 };
 function workScale(){var lv=user.workLevel||1;return Math.max(1,Math.floor(Math.pow(1.35,lv-1)* (1+Math.min(20,(user.casesOpened||0)/200))));}
@@ -3673,6 +4118,7 @@ function renderInv(){
       (isFav?'<span class="fav-star">★</span>':'')+
       itemVisual(it,56)+
       '<div class="nm">'+(onProfile?'📌 ':'')+it.name+'</div>'+
+      (it.mutation?mutationBadge(it.mutation):'')+
       '<div class="pr">'+fmt(it.price)+' 🍯</div>'+
       '<div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:4px">'+
       '<button type="button" class="btn-sell" data-uid="'+it.uid+'" data-act="look">'+(it.isCaseToken?'📦 Открыть':'🔍')+'</button>'+
@@ -3715,6 +4161,7 @@ function openInspect(item){
     +'<img id="inspect-img" src="'+itemImg(item)+'" style="width:min(70vw,260px);height:min(48vh,400px);object-fit:contain;background:transparent;filter:drop-shadow(0 12px 24px rgba(0,0,0,.45));pointer-events:none"/>'
     +'</div></div>'
     +'<div id="inspect-meta" style="margin-top:12px"><div style="font-weight:700;font-size:1.05rem">'+item.name+'</div>'
+    +(item.mutation?mutationBadge(item.mutation):'')
     +'<div style="color:var(--gold);font-weight:700;margin-top:4px">'+fmt(item.price)+' 🍯</div>'
     +'<div style="color:var(--dim);font-size:.8rem;margin-top:4px;text-transform:uppercase">'+item.rarity+'</div>'
     +'<div id="inspect-warn" style="margin-top:10px;font-size:.8rem;color:var(--dim);min-height:20px"></div></div>';
@@ -3781,8 +4228,49 @@ document.getElementById('btn-sell-all').onclick=function(){
   if(typeof bpQuestProgress==='function')bpQuestProgress('sells',sold);
 };
 document.querySelectorAll('.lb-tab[data-metric]').forEach(tab=>{tab.onclick=function(){document.querySelectorAll('.lb-tab[data-metric]').forEach(t=>t.classList.remove('active'));tab.classList.add('active');lbMetric=tab.dataset.metric;renderLeaders()}});
-function renderLeaders(){if(firebaseReady){db.ref('players').once('value',snap=>{var list=[];snap.forEach(c=>{var u=c.val();list.push({nick:u.nick||c.key,balance:u.balance||0,cells:u.cells||0,neon:u.neon||0})});list.sort((a,b)=>(b[lbMetric]||0)-(a[lbMetric]||0));drawLb(list.slice(0,40))})}else{var all=loadLocalUsers();var list=Object.keys(all).map(k=>{var u=ensureUserFields(all[k]);return{nick:u.nick||k,balance:u.balance||0,cells:u.cells||0,neon:u.neon||0,workLevel:u.workLevel||1,casesOpened:u.casesOpened||0}}).sort((a,b)=>(b[lbMetric]||0)-(a[lbMetric]||0)).slice(0,30);drawLb(list)}}
-function drawLb(list){var box=document.getElementById('lb-list');if(!list.length){box.innerHTML='<div style="text-align:center;color:var(--dim)">Пока никого</div>';return}var suffix=lbMetric==='balance'?' 🍯':lbMetric==='cells'?' 🟤':' 🏰';box.innerHTML=list.map(function(u,i){var rc=i===0?'top1':i===1?'top2':i===2?'top3':'';var you=user&&normalizeNick(u.nick)===normalizeNick(user.nick)?'lb-you':'';var rank=rankTitle(u.workLevel||1);return '<div class="lb-row '+you+'" data-nick="'+String(u.nick).replace(/"/g,'')+'" style="cursor:pointer"><div class="lb-rank '+rc+'">'+(i+1)+'</div><div class="lb-name">'+u.nick+(you?' (ты)':'')+'<div style="font-size:.72rem;color:var(--dim);font-weight:500">'+rank+'</div></div><div class="lb-val">'+fmt(u[lbMetric]||0)+suffix+'</div></div>'}).join('');box.querySelectorAll('.lb-row').forEach(function(row){row.onclick=function(){openProfile(row.dataset.nick)}})}
+function isAdminNick(n){
+  var k=normalizeNick(n);
+  if(k==='админ'||k==='admin')return true;
+  try{var all=loadLocalUsers();var u=all[k];if(u&&u.isAdmin)return true}catch(e){}
+  return false;
+}
+function renderLeaders(){
+  function fromLocal(){
+    var all=loadLocalUsers();
+    return Object.keys(all).map(function(k){
+      var u=ensureUserFields(all[k]);
+      return{nick:u.nick||k,balance:u.balance||0,cells:u.cells||0,neon:u.neon||0,workLevel:u.workLevel||1,casesOpened:u.casesOpened||0,isAdmin:!!u.isAdmin};
+    });
+  }
+  function mergeAndDraw(remote){
+    var map={};
+    fromLocal().forEach(function(u){map[normalizeNick(u.nick)]=u});
+    (remote||[]).forEach(function(u){
+      var k=normalizeNick(u.nick);
+      var base=map[k]||{};
+      map[k]=Object.assign({},base,u,{isAdmin:base.isAdmin||isAdminNick(u.nick)});
+    });
+    var list=Object.keys(map).map(function(k){return map[k]});
+    if(lbMetric==='admins'){
+      list=list.filter(function(u){return u.isAdmin||isAdminNick(u.nick)});
+      list.sort(function(a,b){return (b.balance||0)-(a.balance||0)});
+    } else {
+      list=list.filter(function(u){return !(u.isAdmin||isAdminNick(u.nick))});
+      list.sort(function(a,b){return (b[lbMetric]||0)-(a[lbMetric]||0)});
+    }
+    drawLb(list.slice(0,40));
+  }
+  if(firebaseReady){
+    db.ref('players').once('value',function(snap){
+      var list=[];
+      snap.forEach(function(c){var u=c.val()||{};list.push({nick:u.nick||c.key,balance:u.balance||0,cells:u.cells||0,neon:u.neon||0,workLevel:u.workLevel||1,casesOpened:u.casesOpened||0})});
+      mergeAndDraw(list);
+    },function(){mergeAndDraw([])});
+  } else {
+    mergeAndDraw([]);
+  }
+}
+function drawLb(list){var box=document.getElementById('lb-list');if(!list.length){box.innerHTML='<div style="text-align:center;color:var(--dim)">'+(lbMetric==='admins'?'Админов пока нет':'Пока никого')+'</div>';return}var metric=lbMetric==='admins'?'balance':lbMetric;var suffix=metric==='balance'?' 🍯':metric==='cells'?' 🟤':' 🏰';box.innerHTML=list.map(function(u,i){var rc=i===0?'top1':i===1?'top2':i===2?'top3':'';var you=user&&normalizeNick(u.nick)===normalizeNick(user.nick)?'lb-you':'';var rank=rankTitle(u.workLevel||1);var adm=(u.isAdmin||isAdminNick(u.nick))?'<span class="lb-admin-badge">ADMIN</span>':'';return '<div class="lb-row '+you+'" data-nick="'+String(u.nick).replace(/"/g,'')+'" style="cursor:pointer"><div class="lb-rank '+rc+'">'+(i+1)+'</div><div class="lb-name">'+u.nick+adm+(you?' (ты)':'')+'<div style="font-size:.72rem;color:var(--dim);font-weight:500">'+rank+'</div></div><div class="lb-val">'+fmt(u[metric]||0)+suffix+'</div></div>'}).join('');box.querySelectorAll('.lb-row').forEach(function(row){row.onclick=function(){openProfile(row.dataset.nick)}})}
 function openProfile(nick){
   var body=document.getElementById('profile-body');
   document.getElementById('profile-title').textContent=nick;
@@ -3901,6 +4389,234 @@ saveUserLocal();updateBalance();
 document.getElementById('info-rain')&&(document.getElementById('info-rain').onclick=function(){document.getElementById('rules-title').textContent='🌧 Медовый дождь';document.getElementById('rules-body').innerHTML='<p>С 3 уровня. 25 секунд лови капли. 💧=1 ✨=3. Не пойманные исчезают.</p>';document.getElementById('rules-modal').classList.add('active')});
 document.getElementById('info-stop')&&(document.getElementById('info-stop').onclick=function(){document.getElementById('rules-title').textContent='🛑 Стоп-кран';document.getElementById('rules-body').innerHTML='<p>С 7 уровня. Запусти полоску и нажми Стоп в зелёной зоне.</p>';document.getElementById('rules-modal').classList.add('active')});
 document.getElementById('info-slots')&&(document.getElementById('info-slots').onclick=function(){document.getElementById('rules-title').textContent='🎰 Золотая лихорадка';document.getElementById('rules-body').innerHTML='<p>С 13 уровня. Ставка 15 🍯. Три одинаковых — джекпот.</p>';document.getElementById('rules-modal').classList.add('active')});
+
+/* ===== ADMIN PANEL ===== */
+
+/* upg luck buttons */
+/* ручной выбор удачи апгрейда убран — только ивенты */
+
+function totalActiveEventMs(){
+  var now=Date.now(),sum=0,seen={};
+  getActiveGlobalEvents(now).forEach(function(ev){
+    if(seen[ev.type])return;seen[ev.type]=1;
+    sum+=Math.max(0,(ev.until||0)-now);
+  });
+  return sum;
+}
+function maybeEconWarn(){
+  if(totalActiveEventMs()>15*60*1000){
+    var m=document.getElementById('econ-warn-modal');
+    if(m)m.classList.add('active');
+  }
+}
+function cancelAllEvents(){
+  globalEvent={};
+  if(firebaseReady){
+    try{db.ref('global/event').remove()}catch(e){}
+  }
+  updateBoostsBar();
+  toast('Все ивенты отменены');
+  var m=document.getElementById('econ-warn-modal');
+  if(m)m.classList.remove('active');
+}
+document.getElementById('econ-ok')&&(document.getElementById('econ-ok').onclick=function(){document.getElementById('econ-warn-modal').classList.remove('active')});
+document.getElementById('econ-cancel-all')&&(document.getElementById('econ-cancel-all').onclick=function(){cancelAllEvents()});
+document.getElementById('econ-warn-close')&&(document.getElementById('econ-warn-close').onclick=function(){document.getElementById('econ-warn-modal').classList.remove('active')});
+
+function openAdminPanel(){
+  if(!isAdminUser()){toast('Нет доступа','err');return}
+  var sel=document.getElementById('adm-item-id');
+  if(sel&&!sel.options.length){
+    ITEMS.slice().sort(function(a,b){return a.price-b.price}).forEach(function(it){
+      var o=document.createElement('option');
+      o.value=it.id;o.textContent=it.emoji+' '+it.name+' · '+fmt(it.price);
+      sel.appendChild(o);
+    });
+  }
+  document.getElementById('admin-modal').classList.add('active');
+}
+function adminLaunchEvent(type){
+  if(!isAdminUser())return;
+  var spec=GLOBAL_EVENT_SPECS[type];if(!spec){toast('Нет такого ивента','err');return}
+  var addMs=4*60*1000;
+  setTimeout(maybeEconWarn, 200);
+  function buildPayload(cur){
+    var now=Date.now();
+    if(cur&&cur.until>now)return{type:type,mult:spec.mult,until:cur.until+addMs,nick:user.nick,id:uid(),stacked:true};
+    return{type:type,mult:spec.mult,until:now+addMs,nick:user.nick,id:uid()};
+  }
+  if(firebaseReady){
+    db.ref('global/event/'+type).transaction(function(cur){return buildPayload(cur)},function(err,committed,snap){
+      if(err||!committed){
+        // local fallback
+        globalEvent=globalEvent||{};globalEvent[type]=buildPayload(globalEvent[type]);
+        updateBoostsBar();showGlobalBanner('Админ · '+spec.label);toast(spec.label+' (локально)');
+        return;
+      }
+      showGlobalBanner('Админ · '+spec.label);toast(spec.label+' запущен');updateBoostsBar();
+      pushEvent('<b>Админ</b> запустил <b>'+spec.label+'</b>');
+    });
+  }else{
+    globalEvent=globalEvent||{};globalEvent[type]=buildPayload(globalEvent[type]);
+    updateBoostsBar();showGlobalBanner('Админ · '+spec.label);toast(spec.label+' · 4 мин');
+  }
+}
+function adminForceTheme(cls){
+  if(!isAdminUser())return;
+  var payload={theme:cls,t:Date.now(),by:user.nick};
+  function applyLocal(themeCls){
+    document.body.className=document.body.className.replace(/theme-\w+/g,'').trim();
+    if(themeCls)document.body.classList.add(themeCls);
+    try{localStorage.setItem('pg_force_theme',themeCls||'')}catch(e){}
+  }
+  applyLocal(cls);
+  if(firebaseReady){
+    db.ref('global/theme').set(payload).then(function(){toast('Тема '+cls+' для всех');pushEvent('<b>Админ</b> сменил тему: '+cls)}).catch(function(){toast('Тема применена локально')});
+  }else toast('Тема '+cls+' (локально)');
+}
+function listenAdminChannels(){
+  // forced theme
+  try{
+    var ft=localStorage.getItem('pg_force_theme');
+    if(ft){document.body.className=document.body.className.replace(/theme-\w+/g,'').trim();document.body.classList.add(ft)}
+  }catch(e){}
+  if(!firebaseReady)return;
+  db.ref('global/theme').on('value',function(snap){
+    var d=snap.val();if(!d||!d.theme)return;
+    document.body.className=document.body.className.replace(/theme-\w+/g,'').trim();
+    document.body.classList.add(d.theme);
+    try{localStorage.setItem('pg_force_theme',d.theme)}catch(e){}
+  });
+  db.ref('global/broadcast').on('value',function(snap){
+    var d=snap.val();if(!d||!d.msg||!d.t)return;
+    if(d.t<(Date.now()-120000))return; // 2 min window
+    if(window.__lastBc===d.t)return;window.__lastBc=d.t;
+    var el=document.getElementById('admin-broadcast');
+    document.getElementById('ab-msg').textContent=d.msg;
+    el.classList.add('show');
+    setTimeout(function(){el.classList.remove('show')},8000);
+    toast('📢 '+d.msg);
+  });
+  // gifts inbox
+  if(user){
+    var key=normalizeNick(user.nick);
+    db.ref('gifts/'+key).on('child_added',function(snap){
+      var g=snap.val();if(!g||!g.item)return;
+      if(g.t&&g.t<Date.now()-600000){snap.ref.remove();return}
+      var it=Object.assign({},g.item,{uid:uid()});
+      user.inventory.push(it);saveUserLocal();updateBalance();
+      if(typeof renderInv==='function')renderInv();
+      toast('Админ выдал: '+(it.name||'чекушку')+(it.mutation?' · '+it.mutation:''));
+      snap.ref.remove();
+    });
+  }
+}
+function adminBroadcast(msg){
+  if(!isAdminUser()||!msg)return;
+  var payload={msg:msg,t:Date.now(),by:user.nick};
+  // show self
+  document.getElementById('ab-msg').textContent=msg;
+  document.getElementById('admin-broadcast').classList.add('show');
+  setTimeout(function(){document.getElementById('admin-broadcast').classList.remove('show')},8000);
+  if(firebaseReady){
+    db.ref('global/broadcast').set(payload).then(function(){toast('Отправлено всем');pushEvent('📢 <b>Админ:</b> '+msg)}).catch(function(){toast('Показано локально')});
+  }else toast('Показано локально (нет Firebase)');
+}
+function adminGiftItem(toNick,toAll){
+  if(!isAdminUser())return;
+  var id=+document.getElementById('adm-item-id').value;
+  var mut=document.getElementById('adm-item-mut').value||'';
+  var base=getItem(id);if(!base){toast('Нет предмета','err');return}
+  var it=applyMutationToItem(Object.assign({},base),mut);
+  it.uid=uid();
+  if(toAll){
+    // local self + all local accounts
+    var all=loadLocalUsers();
+    Object.keys(all).forEach(function(k){
+      all[k].inventory=all[k].inventory||[];
+      all[k].inventory.push(Object.assign({},it,{uid:uid()}));
+    });
+    saveLocalUsers(all);
+    if(user){user.inventory=all[normalizeNick(user.nick)].inventory;saveUserLocal();if(typeof renderInv==='function')renderInv()}
+    if(firebaseReady){
+      // push gift to each presence key
+      db.ref('presence').once('value',function(snap){
+        snap.forEach(function(c){
+          db.ref('gifts/'+c.key).push({item:it,t:Date.now(),from:user.nick});
+        });
+        toast('Подарок отправлен онлайн');
+      });
+      pushEvent('<b>Админ</b> раздал чекушку: '+it.name+(mut?' · '+mut:''));
+    }else toast('Выдано всем локальным аккаунтам');
+  }else{
+    var nick=(toNick||'').trim();if(!nick){toast('Укажи ник','err');return}
+    var key=normalizeNick(nick);
+    var all=loadLocalUsers();
+    if(all[key]){
+      all[key].inventory=all[key].inventory||[];
+      all[key].inventory.push(Object.assign({},it,{uid:uid()}));
+      saveLocalUsers(all);
+      if(user&&normalizeNick(user.nick)===key){user.inventory=all[key].inventory;saveUserLocal();if(typeof renderInv==='function')renderInv()}
+    }
+    if(firebaseReady){
+      db.ref('gifts/'+key).push({item:it,t:Date.now(),from:user.nick});
+      toast('Подарок для '+nick);
+    }else toast(all[key]?'Выдано локально':'Игрок не найден локально, нужен Firebase');
+  }
+}
+function setupAdminUI(){
+  var gateBtn=document.getElementById('btn-admin-gate');
+  if(gateBtn&&!gateBtn._bound){gateBtn._bound=true;gateBtn.onclick=function(){
+    var code=(document.getElementById('set-admin-code')||{}).value||'';
+    if(tryAdminGate(code)){var i=document.getElementById('set-admin-code');if(i)i.value='';setupAdminUI()}
+  }}
+
+  var fab=document.getElementById('admin-fab');
+  if(fab){
+    if(isAdminUser())fab.classList.add('show');else fab.classList.remove('show');
+    document.querySelectorAll('.admin-only-lb').forEach(function(el){el.style.display=isAdminUser()?'':'none'});
+    fab.onclick=function(){playSound('click');openAdminPanel()};
+  }
+  var close=document.getElementById('admin-close');
+  if(close)close.onclick=function(){document.getElementById('admin-modal').classList.remove('active')};
+  document.querySelectorAll('[data-adm-ev]').forEach(function(b){
+    b.onclick=function(){adminLaunchEvent(b.getAttribute('data-adm-ev'))};
+  });
+  document.querySelectorAll('[data-adm-theme]').forEach(function(b){
+    b.onclick=function(){adminForceTheme(b.getAttribute('data-adm-theme'))};
+  });
+  var sm=document.getElementById('adm-send-msg');
+  if(sm)sm.onclick=function(){adminBroadcast((document.getElementById('adm-msg').value||'').trim())};
+  var ga=document.getElementById('adm-gift-all');
+  if(ga)ga.onclick=function(){adminGiftItem(null,true)};
+  var go=document.getElementById('adm-gift-one');
+  if(go)go.onclick=function(){adminGiftItem(document.getElementById('adm-gift-nick').value,false)};
+  var gh=document.getElementById('adm-give-honey');
+  if(gh)gh.onclick=function(){if(!isAdminUser())return;user.balance=(user.balance||0)+1000000;saveUserLocal();updateBalance();toast('+1 000 000 🍯')};
+  var gn=document.getElementById('adm-give-neon');
+  if(gn)gn.onclick=function(){if(!isAdminUser())return;user.neon=(user.neon||0)+10000;saveUserLocal();updateBalance();toast('+10 000 🏰')};
+  var gc=document.getElementById('adm-give-cells');
+  if(gc)gc.onclick=function(){if(!isAdminUser())return;user.cells=(user.cells||0)+1000;saveUserLocal();updateBalance();toast('+1 000 🟤')};
+  var ml=document.getElementById('adm-max-level');
+  if(ml)ml.onclick=function(){if(!isAdminUser())return;user.workLevel=99;user.casesV2Unlocked=true;user.bpLevel=Math.max(user.bpLevel||1,50);saveUserLocal();updateBalance();if(typeof updateLevelsUI==='function')updateLevelsUI();toast('Макс уровень')};
+  var ke=document.getElementById('adm-kill-events');
+  if(ke)ke.onclick=function(){if(!isAdminUser())return;cancelAllEvents()};
+  var ex=document.getElementById('adm-extend-15');
+  if(ex)ex.onclick=function(){
+    if(!isAdminUser())return;
+    var now=Date.now();
+    Object.keys(GLOBAL_EVENT_SPECS).forEach(function(type){
+      var cur=(globalEvent&&globalEvent[type])||null;
+      var until=Math.max(now,(cur&&cur.until)||now)+15*60*1000;
+      var payload={type:type,mult:GLOBAL_EVENT_SPECS[type].mult,until:until,nick:user.nick,id:uid(),stacked:true};
+      if(firebaseReady){try{db.ref('global/event/'+type).set(payload)}catch(e){}}
+      globalEvent=globalEvent||{};globalEvent[type]=payload;
+    });
+    updateBoostsBar();toast('+15 мин ко всем ивентам');setTimeout(maybeEconWarn,200);
+  };
+}
+
+
 
 })();
 
