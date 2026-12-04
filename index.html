@@ -1793,40 +1793,30 @@ function stripSecretFields(obj){
 
 function fmt(n){return Number(n).toLocaleString('ru-RU')}
 function normalizeNick(n){return String(n||'').trim().toLowerCase()}
-function setOnlineUi(ok,label){
+function setOnlineCount(n){
   var el=document.getElementById('online-count');
   if(!el)return;
-  if(ok){el.textContent=label!=null?label:el.textContent}
-  else{el.textContent=label||'офлайн'}
+  if(n==null||n===''||(typeof n==='number'&&isNaN(n))) el.textContent='—';
+  else el.textContent=String(n);
   var box=el.closest('.online-box');
-  if(box){box.style.borderColor=ok?'#1a3228':'#5a2020';box.style.color=ok?'var(--green)':'#f87171'}
+  if(box){
+    var ok=typeof n==='number'&&n>=0;
+    box.style.borderColor=ok?'#1a3228':'#3a3228';
+    box.style.color=ok?'var(--green)':'var(--dim)';
+  }
 }
 function initFirebase(){
   try{
     if(!FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||FIREBASE_CONFIG.apiKey.includes('Dummy')||!FIREBASE_CONFIG.databaseURL){
-      firebaseReady=false;setOnlineUi(false,'офлайн');return false;
+      firebaseReady=false;setOnlineCount('—');return false;
     }
     if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
     db=firebase.database();
-    // считаем ready только после реального ответа .info/connected
     firebaseReady=true;
-    db.ref('.info/connected').on('value',function(snap){
-      if(snap.val()===true){
-        firebaseReady=true;setOnlineUi(true);
-      }else{
-        setOnlineUi(false,'офлайн');
-      }
-    },function(){firebaseReady=false;setOnlineUi(false,'офлайн')});
-    // быстрый ping players shallow — если permission denied, остаёмся локальными
-    db.ref('players').limitToFirst(1).once('value',function(){
-      firebaseReady=true;
-    },function(err){
-      console.warn('Firebase read failed, offline mode',err&&err.message);
-      firebaseReady=false;setOnlineUi(false,'офлайн');
-    });
+    setOnlineCount('—');
     return true;
   }catch(e){
-    console.warn('initFirebase',e);firebaseReady=false;setOnlineUi(false,'офлайн');return false;
+    console.warn('initFirebase',e);firebaseReady=false;db=null;setOnlineCount('—');return false;
   }
 }
 function loadLocalUsers(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){return{}}}
@@ -2012,7 +2002,50 @@ document.querySelectorAll('[data-altar]').forEach(function(btn){
 
 
 function syncPublicProfile(){if(!firebaseReady||!user)return;var pub={nick:user.nick,balance:user.balance,cells:user.cells,neon:user.neon,workLevel:user.workLevel||1,xp:user.xp||0,casesOpened:user.casesOpened||0,skin:user.skin||'default',skins:user.skins||['default'],profileTheme:user.profileTheme||'theme_bee',profileItem:user.profileItem||null,tickets:user.tickets||0,bpLevel:user.bpLevel||1,updated:Date.now(),invPreview:(user.inventory||[]).slice(0,12).map(function(i){return{emoji:i.emoji,name:i.name,price:i.price,rarity:i.rarity}})};db.ref('players/'+normalizeNick(user.nick)).update(pub).catch(function(){});/* pass/passHash/isAdmin никогда не пишем в RTDB */}
-function setupPresence(){if(!firebaseReady||!user)return;var key=normalizeNick(user.nick);presenceRef=db.ref('presence/'+key);db.ref('.info/connected').on('value',function(snap){if(snap.val()===true){presenceRef.set({nick:user.nick,t:Date.now()});presenceRef.onDisconnect().remove()}});db.ref('presence').on('value',function(snap){document.getElementById('online-count').textContent=snap.numChildren()})}
+function setupPresence(){
+  if(!db||!user)return;
+  var key=normalizeNick(user.nick);
+  if(!key)return;
+  try{
+    if(presenceRef){try{presenceRef.onDisconnect().cancel()}catch(e){} try{presenceRef.remove()}catch(e){}}
+    presenceRef=db.ref('presence/'+key);
+    var writeMe=function(){
+      presenceRef.set({nick:user.nick,t:Date.now()}).catch(function(err){
+        console.warn('presence write',err&&err.message);
+      });
+      presenceRef.onDisconnect().remove().catch(function(){});
+    };
+    db.ref('.info/connected').on('value',function(snap){
+      if(snap.val()===true){
+        firebaseReady=true;
+        writeMe();
+      }
+    });
+    // счётчик онлайн: сколько ключей в presence
+    db.ref('presence').on('value',function(snap){
+      firebaseReady=true;
+      var n=0;
+      if(snap&&snap.exists&&snap.exists()) n=snap.numChildren();
+      else if(snap&&typeof snap.numChildren==='function') n=snap.numChildren();
+      // минимум 1 — ты сам, если запись ещё не доехала
+      if(n<1) n=1;
+      setOnlineCount(n);
+    },function(err){
+      console.warn('presence read',err&&err.message);
+      setOnlineCount(1); // локально хотя бы ты
+    });
+    // heartbeat каждые 25с — чтобы стейл-записи не копились, и мы были видны
+    if(window.__presenceBeat)clearInterval(window.__presenceBeat);
+    window.__presenceBeat=setInterval(function(){
+      if(!user||!presenceRef)return;
+      presenceRef.update({t:Date.now(),nick:user.nick}).catch(function(){});
+    },25000);
+    writeMe();
+  }catch(e){
+    console.warn('setupPresence',e);
+    setOnlineCount(1);
+  }
+}
 function listenGlobalBoost(){if(!firebaseReady)return;db.ref('global/boost').on('value',function(snap){var data=snap.val();if(!data)return;globalBoostUntil=data.until||0;updateBoostsBar();if(data.id&&data.id!==lastBannerId&&data.until>Date.now()){lastBannerId=data.id;showGlobalBanner(data.nick||'Игрок')}})}
 function showGlobalBanner(text){
   var n=document.getElementById('banner-full')||document.getElementById('banner-nick');
@@ -2043,7 +2076,7 @@ function loadStats(){
 }
 
 function clearAuthMessages(){document.getElementById('auth-error').textContent='';document.getElementById('auth-ok').textContent='';document.getElementById('auth-nick').classList.remove('error');document.getElementById('auth-pass').classList.remove('error');document.getElementById('suggest-box').classList.remove('show')}
-function setMode(m){mode=m;clearAuthMessages();document.getElementById('tab-login').classList.toggle('active',m==='login');document.getElementById('tab-register').classList.toggle('active',m==='register');document.getElementById('auth-btn').textContent=m==='login'?'Войти':'Зарегистрироваться';var rw=document.getElementById('reg-warn');if(rw)rw.style.display=m==='register'?'block':'none';var pcb=document.getElementById('pass-confirm-box');if(pcb){pcb.style.display='none';passConfirmOk=false;}document.getElementById('auth-hint').textContent=m==='login'?'Введи ник и пароль'+(!firebaseReady?' · офлайн':''):'Новый аккаунт +100 🍯. Запомни ник и пароль — восстановить нельзя!'}
+function setMode(m){mode=m;clearAuthMessages();document.getElementById('tab-login').classList.toggle('active',m==='login');document.getElementById('tab-register').classList.toggle('active',m==='register');document.getElementById('auth-btn').textContent=m==='login'?'Войти':'Зарегистрироваться';var rw=document.getElementById('reg-warn');if(rw)rw.style.display=m==='register'?'block':'none';var pcb=document.getElementById('pass-confirm-box');if(pcb){pcb.style.display='none';passConfirmOk=false;}document.getElementById('auth-hint').textContent=m==='login'?'Введи ник и пароль':'Новый аккаунт +100 🍯. Запомни ник и пароль — восстановить нельзя!'}
 function randomSuggestions(base){var all=loadLocalUsers(),out=[],baseClean=String(base||'Игрок').trim().replace(/\s+/g,'')||'Игрок',tries=0;while(out.length<5&&tries<40){tries++;var word=NICK_WORDS[Math.floor(Math.random()*NICK_WORDS.length)];var num=Math.floor(Math.random()*90)+10;var variants=[baseClean+num,word+num,word+baseClean.slice(0,4)];var pick=variants[Math.floor(Math.random()*variants.length)];if(pick.length>16)pick=pick.slice(0,16);var key=normalizeNick(pick);if(key.length>=2&&!all[key]&&out.indexOf(pick)===-1)out.push(pick)}return out}
 function showSuggestions(base){var list=randomSuggestions(base),wrap=document.getElementById('suggest-list');wrap.innerHTML='';list.forEach(nick=>{var btn=document.createElement('button');btn.type='button';btn.className='suggest-chip';btn.textContent=nick;btn.onclick=()=>{document.getElementById('auth-nick').value=nick;clearAuthMessages();document.getElementById('auth-ok').textContent='Ник свободен: '+nick};wrap.appendChild(btn)});document.getElementById('suggest-box').classList.add('show')}
 document.getElementById('toggle-pass').onclick=function(){var p=document.getElementById('auth-pass');if(p.type==='password'){p.type='text';this.textContent='🙈'}else{p.type='password';this.textContent='👁'}};
@@ -2094,7 +2127,7 @@ try{
     btn.onclick=function(e){e&&e.preventDefault&&e.preventDefault();playSound('click');switchInvTab(btn.getAttribute('data-invtab'));};
   });
 }catch(e){console.error(e)}
-if(firebaseReady){setupPresence();listenGlobalBoost();listenGlobalEvent();listenEvents();listenFriendReqs();listenTrades();incrementStat('visits');syncPublicProfile();listenAdminChannels()}else{setOnlineUi(false,'офлайн');listenAdminChannels()}try{setupAdminUI()}catch(e){console.warn(e)}
+if(db){firebaseReady=true;setupPresence();listenGlobalBoost();listenGlobalEvent();listenEvents();listenFriendReqs();listenTrades();incrementStat('visits');syncPublicProfile();listenAdminChannels()}else{setOnlineCount(1);listenAdminChannels()}try{setupAdminUI()}catch(e){console.warn(e)}
 },2200);}
 document.getElementById('disclaimer-ok')&&(document.getElementById('disclaimer-ok').onclick=function(){document.getElementById('disclaimer').style.display='none';try{sessionStorage.setItem('pg_disc','1')}catch(e){}});
 try{if(sessionStorage.getItem('pg_disc')==='1'){var d=document.getElementById('disclaimer');if(d)d.style.display='none'}}catch(e){}
