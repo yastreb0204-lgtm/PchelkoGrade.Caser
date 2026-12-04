@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet"/>
 <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
 <style>
 :root{--bg:#0a0806;--card:#14110e;--card2:#1c1814;--border:#2e2820;--gold:#f0c14b;--amber:#ff9f1c;--red:#ff4d6a;--green:#2dd4a8;--text:#f2ebe0;--dim:#9a8f7e;--purple:#c084fc;--cyan:#5eead4;--glow:rgba(240,193,75,.18)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1682,7 +1683,7 @@ const CONTEST_LEVELS=[
 {id:3,name:'Золото',prizeMin:1800,prizeMax:2600,cost:900}
 ];
 const LS_KEY='pchelko_online_v1',LS_SESSION='pchelko_online_session';
-let db=null,firebaseReady=false,user=null,mode='login',selectedFrom=[],selectedTo=null,currentCase=null,caseSpinning=false,upgradeSpinning=false,lbMetric='balance';
+let db=null,firebaseReady=false,firebaseAuthPromise=null,user=null,mode='login',selectedFrom=[],selectedTo=null,currentCase=null,caseSpinning=false,upgradeSpinning=false,lbMetric='balance';
 let presenceRef=null,globalBoostUntil=0,lastBannerId='',swarmActive=false,swarmEarned=0,swarmMinute=0,swarmTimer=null,swarmInterval=null;
 let memCards=[],memFlipped=[],memMatched=0,memMoves=0,memLock=false;
 let contestLevel=1,contestJoined=false,contestEnd=0,localParticipants=[],openQty=1,passConfirmOk=false;
@@ -1812,11 +1813,22 @@ function initFirebase(){
     }
     if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
     db=firebase.database();
-    firebaseReady=true;
+    firebaseReady=false;
     setOnlineCount('—');
+    // Anonymous Firebase account is created silently; the game's nick/password login stays unchanged.
+    firebaseAuthPromise=(firebase.auth().currentUser?Promise.resolve({user:firebase.auth().currentUser}):firebase.auth().signInAnonymously()).then(function(){
+      firebaseReady=true;
+      console.info('Firebase anonymous auth ready');
+      return true;
+    }).catch(function(err){
+      firebaseReady=false;
+      console.error('Firebase anonymous auth failed:',err);
+      setOnlineCount('—');
+      return false;
+    });
     return true;
   }catch(e){
-    console.warn('initFirebase',e);firebaseReady=false;db=null;setOnlineCount('—');return false;
+    console.warn('initFirebase',e);firebaseReady=false;db=null;firebaseAuthPromise=Promise.resolve(false);setOnlineCount('—');return false;
   }
 }
 function loadLocalUsers(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){return{}}}
@@ -2004,16 +2016,19 @@ document.querySelectorAll('[data-altar]').forEach(function(btn){
 function syncPublicProfile(){if(!firebaseReady||!user)return;var pub={nick:user.nick,balance:user.balance,cells:user.cells,neon:user.neon,workLevel:user.workLevel||1,xp:user.xp||0,casesOpened:user.casesOpened||0,skin:user.skin||'default',skins:user.skins||['default'],profileTheme:user.profileTheme||'theme_bee',profileItem:user.profileItem||null,tickets:user.tickets||0,bpLevel:user.bpLevel||1,updated:Date.now(),invPreview:(user.inventory||[]).slice(0,12).map(function(i){return{emoji:i.emoji,name:i.name,price:i.price,rarity:i.rarity}})};db.ref('players/'+normalizeNick(user.nick)).update(pub).catch(function(){});/* pass/passHash/isAdmin никогда не пишем в RTDB */}
 function setupPresence(){
   if(!db||!user)return;
-  var key=normalizeNick(user.nick);
+  var authUser=(firebase.auth&&firebase.auth().currentUser)||null;
+  var key=authUser?authUser.uid+'_'+Math.random().toString(36).slice(2,10):normalizeNick(user.nick);
   if(!key)return;
   try{
     if(presenceRef){try{presenceRef.onDisconnect().cancel()}catch(e){} try{presenceRef.remove()}catch(e){}}
     presenceRef=db.ref('presence/'+key);
     var writeMe=function(){
-      presenceRef.set({nick:user.nick,t:Date.now()}).catch(function(err){
+      // Register cleanup first, then publish this session as online.
+      presenceRef.onDisconnect().remove().then(function(){
+        return presenceRef.set({nick:user.nick,t:Date.now()});
+      }).catch(function(err){
         console.warn('presence write',err&&err.message);
       });
-      presenceRef.onDisconnect().remove().catch(function(){});
     };
     db.ref('.info/connected').on('value',function(snap){
       if(snap.val()===true){
@@ -2127,7 +2142,7 @@ try{
     btn.onclick=function(e){e&&e.preventDefault&&e.preventDefault();playSound('click');switchInvTab(btn.getAttribute('data-invtab'));};
   });
 }catch(e){console.error(e)}
-if(db){firebaseReady=true;setupPresence();listenGlobalBoost();listenGlobalEvent();listenEvents();listenFriendReqs();listenTrades();incrementStat('visits');syncPublicProfile();listenAdminChannels()}else{setOnlineCount(1);listenAdminChannels()}try{setupAdminUI()}catch(e){console.warn(e)}
+if(db){if(firebaseAuthPromise){firebaseAuthPromise.then(function(ok){if(!ok)return;setupPresence();listenGlobalBoost();listenGlobalEvent();listenEvents();listenFriendReqs();listenTrades();incrementStat('visits');syncPublicProfile();listenAdminChannels()})}}else{setOnlineCount('—');listenAdminChannels()}try{setupAdminUI()}catch(e){console.warn(e)}
 },2200);}
 document.getElementById('disclaimer-ok')&&(document.getElementById('disclaimer-ok').onclick=function(){document.getElementById('disclaimer').style.display='none';try{sessionStorage.setItem('pg_disc','1')}catch(e){}});
 try{if(sessionStorage.getItem('pg_disc')==='1'){var d=document.getElementById('disclaimer');if(d)d.style.display='none'}}catch(e){}
@@ -4575,7 +4590,8 @@ function adminGiftItem(toNick,toAll){
       // push gift to each presence key
       db.ref('presence').once('value',function(snap){
         snap.forEach(function(c){
-          db.ref('gifts/'+c.key).push({item:it,t:Date.now(),from:user.nick});
+          var onlineNick=normalizeNick((c.val()||{}).nick||'');
+          if(onlineNick)db.ref('gifts/'+onlineNick).push({item:it,t:Date.now(),from:user.nick});
         });
         toast('Подарок отправлен онлайн');
       });
