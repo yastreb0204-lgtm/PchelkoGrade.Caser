@@ -40,9 +40,13 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
 .header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:rgba(10,8,6,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);gap:8px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:6px;font-family:Orbitron,sans-serif;font-weight:800;font-size:1rem;white-space:nowrap}
 .logo span{color:var(--gold)}
-.header-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.header-right{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex:1 1 0;min-width:0}
+.header>*{min-width:0}
 .user-chip{font-size:.74rem;color:var(--dim);max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.curr-box{display:flex;align-items:center;gap:4px;background:var(--card);padding:6px 10px;border-radius:11px;border:1px solid var(--border);font-weight:700;font-size:.82rem;white-space:nowrap}
+.curr-box{display:flex;align-items:center;gap:4px;background:var(--card);padding:5px 8px;border-radius:11px;border:1px solid var(--border);font-weight:700;font-size:.78rem;white-space:nowrap;min-width:0;max-width:100%;flex:0 1 auto}
+.curr-box span{overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.online-box{flex:0 0 auto}
+#user-rank{flex:0 1 auto}
 .online-box{display:flex;align-items:center;gap:4px;background:#0c1814;padding:6px 10px;border-radius:11px;border:1px solid #1a3228;font-weight:600;font-size:.76rem;color:var(--green)}
 .header-btn{background:var(--card);border:1px solid var(--border);color:var(--dim);font-size:.72rem;padding:6px 10px;border-radius:9px;cursor:pointer;font-weight:600}
 .logout-btn{background:none;border:none;color:var(--dim);font-size:.7rem;cursor:pointer;text-decoration:underline}
@@ -522,6 +526,7 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
 <nav class="nav">
 <button type="button" class="nav-btn active" data-tab="cases">Кейсы</button>
 <button type="button" class="nav-btn" data-tab="casesv2">Кейсы V2</button>
+<button type="button" class="nav-btn" data-tab="casesv3">Кейсы V3</button>
 <button type="button" class="nav-btn" data-tab="upgrade">Апгрейд</button>
 <button type="button" class="nav-btn" data-tab="earn">Работа</button><button type="button" class="nav-btn" data-tab="levels">Уровни</button>
 <button type="button" class="nav-btn" data-tab="shop">Магазин</button>
@@ -529,7 +534,7 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
 <button type="button" class="nav-btn" data-tab="history">История</button>
 <button type="button" class="nav-btn" data-tab="leaders">Топ</button>
 </nav>
-<div id="admin-news" style="max-width:560px;margin:0 auto;padding:10px 14px;background:linear-gradient(90deg,#1a1408,#241c0c);border-bottom:1px solid #3a2e10;color:var(--gold);font-size:.82rem">📄 <b style="color:var(--gold)">UPD3</b> — стрелка апгрейда · удача ×2–×4 · BP Чекушки · новые кейсы · баланс</div>
+<div id="admin-news" style="max-width:560px;margin:0 auto;padding:10px 14px;background:linear-gradient(90deg,#1a1408,#241c0c);border-bottom:1px solid #3a2e10;color:var(--gold);font-size:.82rem">📄 <b style="color:var(--gold)">UPD4</b> — Кейсы V3 до 1 квинтиллиона · баланс кейсов · апгрейд · Firebase починен</div>
 <main>
 <section id="tab-cases" class="tab active">
 <div class="hourly-box">
@@ -552,6 +557,18 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
 <button type="button" class="btn-shop cyan" id="btn-unlock-casesv2" style="padding:12px 22px">Разблокировать</button>
 </div>
 <div id="casesv2-grid" class="cases-grid" style="display:none"></div>
+</section>
+<section id="tab-casesv3" class="tab">
+<div class="section-title">Кейсы V3</div>
+<div class="section-sub">Космический ряд · до 1 000 000 000 000 000 000 🍯 · разблокировка 5 000 000 000 000 🍯</div>
+<div id="casesv3-lock" class="config-box" style="text-align:center;padding:22px 16px;margin-bottom:14px">
+<div style="font-size:2rem;margin-bottom:8px">🔒</div>
+<div style="font-weight:700;margin-bottom:6px">Вкладка закрыта</div>
+<div style="color:var(--dim);font-size:.84rem;margin-bottom:14px">14 кейсов · свои чекушки в каждом · цены до 1 квинтиллиона 🍯</div>
+<div style="font-size:1.1rem;color:var(--gold);font-weight:800;margin-bottom:12px">5 000 000 000 000 🍯</div>
+<button type="button" class="btn-shop cyan" id="btn-unlock-casesv3" style="padding:12px 22px">Разблокировать</button>
+</div>
+<div id="casesv3-grid" class="cases-grid" style="display:none"></div>
 </section>
 <section id="tab-upgrade" class="tab">
 <div class="section-title">Апгрейд</div>
@@ -871,7 +888,18 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
 <div class="modal-head"><h2>📄 Обновления</h2><button type="button" class="modal-close" id="upd-close">×</button></div>
 <div style="font-size:.88rem;line-height:1.55">
 <div style="background:linear-gradient(135deg,#1a1408,#241c0c);border:1px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 0 24px rgba(240,193,75,.25);animation:pulseGold 2.4s ease infinite">
-<div style="font-weight:800;color:var(--gold);font-size:1.1rem;margin-bottom:8px">UPD3 · актуальное</div>
+<div style="font-weight:800;color:var(--gold);font-size:1.1rem;margin-bottom:8px">UPD4 · актуальное</div>
+<ul style="margin:0 0 12px;padding-left:18px">
+<li>🆕 Новая вкладка <b>Кейсы V3</b>: 14 кейсов от 1 трлн до 1 квинтиллиона 🍯 (разблокировка 5 трлн)</li>
+<li>🧪 В каждом кейсе V3 свои уникальные чекушки (98 новых) и свои шансы</li>
+<li>⚖️ <b>Экономика кейсов исправлена</b>: кейсы от 1 млн и V2 больше не окупаются с запасом — возврат около 78–85%</li>
+<li>🍀 Удача в дорогих кейсах теперь даёт небольшую прибавку и не ломает баланс</li>
+<li>⬆️ Апгрейд: убран «плюсовой» шанс — теперь он всегда ниже честного. Повышать шанс могут только ивенты админа</li>
+<li>📱 Шапка починена: большие числа сокращаются (трлн, квдрлн, квнтлн), ничего не налезает</li>
+<li>🌐 <b>Исправлен надоедливый баг с Firebase</b>: онлайн, глобальные ивенты, топ, профили, друзья и трейды снова работают</li>
+<li>🔎 Профиль больше не зависает на «Загрузка…», а при проблеме с сетью показывает причину</li>
+</ul>
+<div style="font-weight:700;color:var(--dim);font-size:.95rem;margin-bottom:6px">UPD3</div>
 <ul style="margin:0;padding-left:18px">
 <li>Апгрейд: крутится <b>стрелка</b>, шкала шанса стоит на месте</li>
 <li>Удача апгрейда ×2 / ×3 / ×4 — поднимает шанс попадания</li>
@@ -1607,7 +1635,106 @@ const ITEMS=[
 {id:606,name:'Золотая пробка',emoji:'🥇',price:9200,rarity:'epic'},
 {id:607,name:'Чекушка «Легенда»',emoji:'🏆',price:28000,rarity:'legendary'},
 {id:608,name:'Миф пробки',emoji:'🌌',price:85000,rarity:'mythic'},
-{id:609,name:'Абсолют окупа',emoji:'♾️',price:320000,rarity:'mythic'}
+{id:609,name:'Абсолют окупа',emoji:'♾️',price:320000,rarity:'mythic'},
+/* V3 */
+{id:700,name:'Монета трильонера',emoji:'🪙',price:60000000000,rarity:'common'},
+{id:701,name:'Мёд на сдачу',emoji:'🍯',price:200000000000,rarity:'uncommon'},
+{id:702,name:'Чекушка «Первый трилл»',emoji:'🥃',price:500000000000,rarity:'rare'},
+{id:703,name:'Сейф улья',emoji:'🔐',price:900000000000,rarity:'rare'},
+{id:704,name:'Слиток банкира',emoji:'🥇',price:1800000000000,rarity:'epic'},
+{id:705,name:'Корона биржи',emoji:'👑',price:5000000000000,rarity:'legendary'},
+{id:706,name:'Печать трильонера',emoji:'💠',price:20000000000000,rarity:'mythic'},
+{id:710,name:'Песчинка времени',emoji:'⏳',price:120000000000,rarity:'common'},
+{id:711,name:'Часы-пчела',emoji:'⌚',price:400000000000,rarity:'uncommon'},
+{id:712,name:'Чекушка «Секунда»',emoji:'🥃',price:1000000000000,rarity:'rare'},
+{id:713,name:'Маятник улья',emoji:'🕰️',price:1800000000000,rarity:'rare'},
+{id:714,name:'Шестерня вечности',emoji:'⚙️',price:3600000000000,rarity:'epic'},
+{id:715,name:'Хроно-нектар',emoji:'🧪',price:10000000000000,rarity:'legendary'},
+{id:716,name:'Врата Хроноса',emoji:'🌀',price:40000000000000,rarity:'mythic'},
+{id:720,name:'Пепел сот',emoji:'🌫️',price:300000000000,rarity:'common'},
+{id:721,name:'Лава-шот',emoji:'🔥',price:1000000000000,rarity:'uncommon'},
+{id:722,name:'Чекушка «Магма»',emoji:'🥃',price:2500000000000,rarity:'rare'},
+{id:723,name:'Обсидиановая сота',emoji:'⬛',price:4500000000000,rarity:'rare'},
+{id:724,name:'Сердце вулкана',emoji:'❤️',price:9000000000000,rarity:'epic'},
+{id:725,name:'Кратер нектара',emoji:'🌋',price:25000000000000,rarity:'legendary'},
+{id:726,name:'Феникс-Абсолют',emoji:'🐦',price:100000000000000,rarity:'mythic'},
+{id:730,name:'Снежинка улья',emoji:'❄️',price:720000000000,rarity:'common'},
+{id:731,name:'Ледяной шот',emoji:'🧊',price:2400000000000,rarity:'uncommon'},
+{id:732,name:'Чекушка «Мороз»',emoji:'🥶',price:6000000000000,rarity:'rare'},
+{id:733,name:'Хрустальная сота',emoji:'💎',price:10800000000000,rarity:'rare'},
+{id:734,name:'Полярный нектар',emoji:'🐧',price:21600000000000,rarity:'epic'},
+{id:735,name:'Глыба вечности',emoji:'🏔️',price:60000000000000,rarity:'legendary'},
+{id:736,name:'Сердце Арктики',emoji:'🩵',price:240000000000000,rarity:'mythic'},
+{id:740,name:'Болт ракеты',emoji:'🔩',price:1800000000000,rarity:'common'},
+{id:741,name:'Скафандр пчелы',emoji:'👨‍🚀',price:6000000000000,rarity:'uncommon'},
+{id:742,name:'Чекушка «Орбита»',emoji:'🛰️',price:15000000000000,rarity:'rare'},
+{id:743,name:'Лунный грунт',emoji:'🌑',price:27000000000000,rarity:'rare'},
+{id:744,name:'Марсианский мёд',emoji:'🪐',price:54000000000000,rarity:'epic'},
+{id:745,name:'Станция «Улей-1»',emoji:'🛸',price:150000000000000,rarity:'legendary'},
+{id:746,name:'Галактический ковчег',emoji:'🌌',price:600000000000000,rarity:'mythic'},
+{id:750,name:'Чешуйка дракона',emoji:'🐲',price:4800000000000,rarity:'common'},
+{id:751,name:'Дымный шот',emoji:'💨',price:16000000000000,rarity:'uncommon'},
+{id:752,name:'Чекушка «Огнедышащая»',emoji:'🥃',price:40000000000000,rarity:'rare'},
+{id:753,name:'Яйцо дракона',emoji:'🥚',price:72000000000000,rarity:'rare'},
+{id:754,name:'Сокровище пещеры',emoji:'💰',price:144000000000000,rarity:'epic'},
+{id:755,name:'Корона дракона',emoji:'👑',price:400000000000000,rarity:'legendary'},
+{id:756,name:'Дракон-Абсолют',emoji:'🐉',price:1600000000000000,rarity:'mythic'},
+{id:760,name:'Баг в коде',emoji:'🐛',price:12000000000000,rarity:'common'},
+{id:761,name:'Пиксель-мёд',emoji:'🟨',price:40000000000000,rarity:'uncommon'},
+{id:762,name:'Чекушка «Нейро»',emoji:'🥃',price:100000000000000,rarity:'rare'},
+{id:763,name:'Серверная сота',emoji:'🖥️',price:180000000000000,rarity:'rare'},
+{id:764,name:'Квантовый чип',emoji:'💾',price:360000000000000,rarity:'epic'},
+{id:765,name:'Искин улья',emoji:'🤖',price:1000000000000000,rarity:'legendary'},
+{id:766,name:'Ядро Матрицы',emoji:'🧿',price:4000000000000000,rarity:'mythic'},
+{id:770,name:'Ржавая монета',emoji:'🪙',price:15000000000000,rarity:'common'},
+{id:771,name:'Ром-шот',emoji:'🍺',price:60000000000000,rarity:'common'},
+{id:772,name:'Чекушка «Капитан»',emoji:'🥃',price:200000000000000,rarity:'uncommon'},
+{id:773,name:'Карта сокровищ',emoji:'🗺️',price:450000000000000,rarity:'rare'},
+{id:774,name:'Сундук с мёдом',emoji:'🧰',price:1250000000000000,rarity:'legendary'},
+{id:775,name:'Чёрная жемчужина',emoji:'🦪',price:5000000000000000,rarity:'mythic'},
+{id:776,name:'Клад веков',emoji:'🏝️',price:30000000000000000,rarity:'mythic'},
+{id:780,name:'Перо ангела',emoji:'🪶',price:45000000000000,rarity:'common'},
+{id:781,name:'Нектар Олимпа',emoji:'🏛️',price:180000000000000,rarity:'common'},
+{id:782,name:'Чекушка «Зевс»',emoji:'⚡',price:600000000000000,rarity:'uncommon'},
+{id:783,name:'Молот Тора',emoji:'🔨',price:1350000000000000,rarity:'rare'},
+{id:784,name:'Весы Анубиса',emoji:'⚖️',price:3750000000000000,rarity:'legendary'},
+{id:785,name:'Трон богов',emoji:'🪑',price:15000000000000000,rarity:'mythic'},
+{id:786,name:'Око Бога',emoji:'👁️',price:90000000000000000,rarity:'mythic'},
+{id:790,name:'Осколок реальности',emoji:'🔹',price:150000000000000,rarity:'common'},
+{id:791,name:'Портал-шот',emoji:'🌀',price:600000000000000,rarity:'common'},
+{id:792,name:'Чекушка «Параллель»',emoji:'🥃',price:2000000000000000,rarity:'uncommon'},
+{id:793,name:'Зеркальный улей',emoji:'🪞',price:4500000000000000,rarity:'rare'},
+{id:794,name:'Нить судьбы',emoji:'🧵',price:12500000000000000,rarity:'legendary'},
+{id:795,name:'Древо миров',emoji:'🌳',price:50000000000000000,rarity:'mythic'},
+{id:796,name:'Сингулярность',emoji:'⚫',price:300000000000000000,rarity:'mythic'},
+{id:800,name:'Пепел мира',emoji:'🌫️',price:600000000000000,rarity:'common'},
+{id:801,name:'Радиоактивный шот',emoji:'☢️',price:2400000000000000,rarity:'common'},
+{id:802,name:'Чекушка «Выживший»',emoji:'🥃',price:8000000000000000,rarity:'uncommon'},
+{id:803,name:'Бункер улья',emoji:'🏚️',price:18000000000000000,rarity:'rare'},
+{id:804,name:'Метеорит нектара',emoji:'☄️',price:50000000000000000,rarity:'legendary'},
+{id:805,name:'Последний мёд',emoji:'🍯',price:200000000000000000,rarity:'mythic'},
+{id:806,name:'Конец света',emoji:'🌍',price:1200000000000000000,rarity:'mythic'},
+{id:810,name:'Цифра ноль',emoji:'0️⃣',price:3000000000000000,rarity:'common'},
+{id:811,name:'Вечный шот',emoji:'🔁',price:12000000000000000,rarity:'common'},
+{id:812,name:'Чекушка «Петля»',emoji:'🥃',price:40000000000000000,rarity:'uncommon'},
+{id:813,name:'Лента Мёбиуса',emoji:'➰',price:90000000000000000,rarity:'rare'},
+{id:814,name:'Бесконечная сота',emoji:'♾️',price:250000000000000000,rarity:'legendary'},
+{id:815,name:'Алеф-нектар',emoji:'🔮',price:1000000000000000000,rarity:'mythic'},
+{id:816,name:'Абсолют бесконечности',emoji:'✨',price:6000000000000000000,rarity:'mythic'},
+{id:820,name:'Искра жизни',emoji:'✨',price:12000000000000000,rarity:'common'},
+{id:821,name:'ДНК пчелы',emoji:'🧬',price:48000000000000000,rarity:'common'},
+{id:822,name:'Чекушка «Эдем»',emoji:'🍎',price:160000000000000000,rarity:'uncommon'},
+{id:823,name:'Кисть творца',emoji:'🖌️',price:360000000000000000,rarity:'rare'},
+{id:824,name:'Планета-улей',emoji:'🪐',price:1000000000000000000,rarity:'legendary'},
+{id:825,name:'Сердце вселенной',emoji:'💖',price:4000000000000000000,rarity:'mythic'},
+{id:826,name:'Рука Создателя',emoji:'✋',price:24000000000000000000,rarity:'mythic'},
+{id:830,name:'Квинт-пробка',emoji:'🔘',price:30000000000000000,rarity:'common'},
+{id:831,name:'Золото квинта',emoji:'🟡',price:120000000000000000,rarity:'common'},
+{id:832,name:'Чекушка «Квинтиллион»',emoji:'🥃',price:400000000000000000,rarity:'uncommon'},
+{id:833,name:'Хранилище вечности',emoji:'🏦',price:900000000000000000,rarity:'rare'},
+{id:834,name:'Корона квинта',emoji:'👑',price:2500000000000000000,rarity:'legendary'},
+{id:835,name:'Трон квинтиллиона',emoji:'🏆',price:10000000000000000000,rarity:'mythic'},
+{id:836,name:'Единственный мёд',emoji:'🍯',price:60000000000000000000,rarity:'mythic'}
 
 ];
 const CASES=[
@@ -1671,6 +1798,53 @@ var CASES_V2=[
 {id:'v2_8',name:'V2 · Предел 75B',desc:'75 млрд · топ дропы',emoji:'♾️',price:75000000000,rarity:'mythic',drops:[{id:505,c:14},{id:508,c:22},{id:506,c:20},{id:507,c:18},{id:509,c:14},{id:510,c:8}]},
 {id:'v2_mav',name:'V2 · Мавроди',desc:'100 млрд · джекпот 0.1%',emoji:'📜',price:100000000000,rarity:'mythic',drops:[{id:508,c:28},{id:509,c:30},{id:510,c:22},{id:511,c:0.5},{id:512,c:0.1}]}
 ];
+
+/* ===== V3: до 1 квинтиллиона ===== */
+var CASES_V3_UNLOCK=5000000000000;
+var CASES_V3=[
+{id:'v3_1',name:'V3 · Трильонер',desc:'1 трлн · старт V3 · мягкий риск',emoji:'🪙',price:1000000000000,rarity:'mythic',bal:true,drops:[{id:700,c:30},{id:701,c:26},{id:702,c:20},{id:703,c:12},{id:704,c:7},{id:705,c:3.5},{id:706,c:0.5}]},
+{id:'v3_2',name:'V3 · Хронос',desc:'2 трлн · время — мёд',emoji:'⏳',price:2000000000000,rarity:'mythic',bal:true,drops:[{id:710,c:30},{id:711,c:26},{id:712,c:20},{id:713,c:12},{id:714,c:7},{id:715,c:3.5},{id:716,c:0.5}]},
+{id:'v3_3',name:'V3 · Вулкан',desc:'5 трлн · горячие дропы',emoji:'🌋',price:5000000000000,rarity:'mythic',bal:true,drops:[{id:720,c:30},{id:721,c:26},{id:722,c:20},{id:723,c:12},{id:724,c:7},{id:725,c:3.5},{id:726,c:0.5}]},
+{id:'v3_4',name:'V3 · Айсберг',desc:'12 трлн · ледяной ряд',emoji:'🧊',price:12000000000000,rarity:'mythic',bal:true,drops:[{id:730,c:30},{id:731,c:26},{id:732,c:20},{id:733,c:12},{id:734,c:7},{id:735,c:3.5},{id:736,c:0.5}]},
+{id:'v3_5',name:'V3 · Космодром',desc:'30 трлн · орбитальные чекушки',emoji:'🚀',price:30000000000000,rarity:'mythic',bal:true,drops:[{id:740,c:30},{id:741,c:26},{id:742,c:20},{id:743,c:12},{id:744,c:7},{id:745,c:3.5},{id:746,c:0.5}]},
+{id:'v3_6',name:'V3 · Дракон',desc:'80 трлн · сокровища пещеры',emoji:'🐲',price:80000000000000,rarity:'mythic',bal:true,drops:[{id:750,c:30},{id:751,c:26},{id:752,c:20},{id:753,c:12},{id:754,c:7},{id:755,c:3.5},{id:756,c:0.5}]},
+{id:'v3_7',name:'V3 · Матрица',desc:'200 трлн · цифровой улей',emoji:'🟩',price:200000000000000,rarity:'mythic',bal:true,drops:[{id:760,c:30},{id:761,c:26},{id:762,c:20},{id:763,c:12},{id:764,c:7},{id:765,c:3.5},{id:766,c:0.5}]},
+{id:'v3_8',name:'V3 · Пираты',desc:'500 трлн · ром, сундуки, риск',emoji:'🏴‍☠️',price:500000000000000,rarity:'mythic',bal:true,drops:[{id:770,c:34},{id:771,c:26},{id:772,c:19},{id:773,c:12},{id:774,c:6},{id:775,c:2.5},{id:776,c:0.5}]},
+{id:'v3_9',name:'V3 · Божество',desc:'1,5 квадр · дары богов',emoji:'⚡',price:1500000000000000,rarity:'mythic',bal:true,drops:[{id:780,c:34},{id:781,c:26},{id:782,c:19},{id:783,c:12},{id:784,c:6},{id:785,c:2.5},{id:786,c:0.5}]},
+{id:'v3_10',name:'V3 · Мультивселенная',desc:'5 квадр · осколки миров',emoji:'🌀',price:5000000000000000,rarity:'mythic',bal:true,drops:[{id:790,c:34},{id:791,c:26},{id:792,c:19},{id:793,c:12},{id:794,c:6},{id:795,c:2.5},{id:796,c:0.5}]},
+{id:'v3_11',name:'V3 · Апокалипсис',desc:'20 квадр · конец света · высокий риск',emoji:'☄️',price:20000000000000000,rarity:'mythic',bal:true,drops:[{id:800,c:34},{id:801,c:26},{id:802,c:19},{id:803,c:12},{id:804,c:6},{id:805,c:2.5},{id:806,c:0.5}]},
+{id:'v3_12',name:'V3 · Бесконечность',desc:'100 квадр · петля удачи',emoji:'♾️',price:100000000000000000,rarity:'mythic',bal:true,drops:[{id:810,c:34},{id:811,c:26},{id:812,c:19},{id:813,c:12},{id:814,c:6},{id:815,c:2.5},{id:816,c:0.5}]},
+{id:'v3_13',name:'V3 · Создатель',desc:'400 квадр · творец улья',emoji:'🧬',price:400000000000000000,rarity:'mythic',bal:true,drops:[{id:820,c:34},{id:821,c:26},{id:822,c:19},{id:823,c:12},{id:824,c:6},{id:825,c:2.5},{id:826,c:0.5}]},
+{id:'v3_14',name:'V3 · Квинтиллион',desc:'1 квинт · до 1 квинтиллиона · предел',emoji:'👑',price:1000000000000000000,rarity:'mythic',bal:true,drops:[{id:830,c:34},{id:831,c:26},{id:832,c:19},{id:833,c:12},{id:834,c:6},{id:835,c:2.5},{id:836,c:0.5}]}
+];
+
+/* ===== БАЛАНС ЭКОНОМИКИ КЕЙСОВ (автокалибровка шансов под целевой возврат RTP) ===== */
+function balanceCase(c,target){
+  var P=c.price,tot=0;c.drops.forEach(function(d){tot+=d.c||0});
+  var mn=Infinity;c.drops.forEach(function(d){var it=ITEMS.find(function(i){return i.id===d.id});if(it&&it.price<mn)mn=it.price});
+  /* если все дропы слишком дорогие относительно цены — добавляем дешёвые осколки */
+  if(mn/P>0.3){
+    var sh=[[0.07,'I','common',0.35],[0.2,'II','uncommon',0.25],[0.45,'III','rare',0.15]];
+    sh.forEach(function(x,k){
+      var id=9000+(c.fillBase||0)+k;
+      if(!ITEMS.find(function(i){return i.id===id})){ITEMS.push({id:id,name:'Осколок кейса '+x[1],emoji:'🧩',price:Math.max(1,Math.round(P*x[0])),rarity:x[2],hid:true})}
+      c.drops.push({id:id,c:tot*x[3]});
+    });
+  }
+  var rows=c.drops.map(function(d){var it=ITEMS.find(function(i){return i.id===d.id});return{d:d,c:d.c||0.0001,p:it?it.price:1,x:Math.log((it?it.price:1)/P)}});
+  function rtp(a){var sw=0,sp=0;rows.forEach(function(r){var w=r.c*Math.exp(-a*r.x);sw+=w;sp+=w*r.p});return sp/sw/P}
+  var lo=-3,hi=14;
+  for(var i=0;i<80;i++){var mid=(lo+hi)/2;if(rtp(mid)>target)lo=mid;else hi=mid}
+  var a=(lo+hi)/2,sw=0;rows.forEach(function(r){r.w=r.c*Math.exp(-a*r.x);sw+=r.w});
+  rows.forEach(function(r){r.d.c=Number((r.w/sw*100).toPrecision(4))});
+  c.rtp=rtp(a);
+}
+(function(){
+  var k=0;
+  CASES.forEach(function(c){if(c.price>=1000000&&!(BP_CASE_IDS&&BP_CASE_IDS[c.id])){c.bal=true;c.fillBase=(k++)*3;balanceCase(c,0.85)}});
+  CASES_V2.forEach(function(c){c.bal=true;c.fillBase=(k++)*3;balanceCase(c,0.82)});
+  CASES_V3.forEach(function(c){c.bal=true;c.fillBase=(k++)*3;balanceCase(c,0.78)});
+})();
 
 /* hide free BP cases from main shop grid — filter in renderCases */
 var BP_CASE_IDS={cbp1:1,cbp2:1,chry:1};
@@ -1806,6 +1980,14 @@ function setOnlineCount(n){
     box.style.color=ok?'var(--green)':'var(--dim)';
   }
 }
+var fbLastErr='';
+function fbErr(where,err){
+  var code=(err&&(err.code||err.message))||String(err||'unknown');
+  fbLastErr=where+': '+code;
+  console.error('[Firebase] '+fbLastErr,err);
+  try{var el=document.getElementById('online-count');if(el&&el.parentNode)el.parentNode.title='Ошибка Firebase — '+fbLastErr}catch(e){}
+  try{if(!window.__fbToastShown){window.__fbToastShown=1;toast('Firebase: '+code+' ('+where+')','err')}}catch(e){}
+}
 function initFirebase(){
   try{
     if(!FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||FIREBASE_CONFIG.apiKey.includes('Dummy')||!FIREBASE_CONFIG.databaseURL){
@@ -1823,7 +2005,8 @@ function initFirebase(){
     }).catch(function(err){
       firebaseReady=false;
       console.error('Firebase anonymous auth failed:',err);
-      setOnlineCount('—');
+      fbErr('вход (anonymous auth)',err);
+      setOnlineCount('⚠');
       return false;
     });
     return true;
@@ -1855,10 +2038,12 @@ function ensureUserFields(u){if(typeof u.balance!=='number')u.balance=100;if(typ
 if(typeof u.bpLevel!=='number')u.bpLevel=1;if(typeof u.bpXp!=='number')u.bpXp=0;if(typeof u.bpClaimed!=='number')u.bpClaimed=0;
 if(typeof u.bpPigXp!=='number')u.bpPigXp=0;if(typeof u.bpPigCases!=='number')u.bpPigCases=0;
 if(!u.bpQuests)u.bpQuests={day:'',progress:{}};
-if(!Array.isArray(u.skins))u.skins=['default'];if(!u.skin)u.skin='default';if(typeof u.tickets!=='number')u.tickets=0;if(!Array.isArray(u.profileThemes))u.profileThemes=['theme_bee'];if(!u.profileTheme)u.profileTheme='theme_bee';if(u.profileTheme==='theme_red'&&(!u.profileThemes||u.profileThemes.indexOf('theme_red')<0)){u.profileTheme='theme_bee'}if(!u.profileItem)u.profileItem=null;if(!u.profileItemUid)u.profileItemUid=null;if(typeof u.casesV2Unlocked!=='boolean')u.casesV2Unlocked=false;
+if(!Array.isArray(u.skins))u.skins=['default'];if(!u.skin)u.skin='default';if(typeof u.tickets!=='number')u.tickets=0;if(!Array.isArray(u.profileThemes))u.profileThemes=['theme_bee'];if(!u.profileTheme)u.profileTheme='theme_bee';if(u.profileTheme==='theme_red'&&(!u.profileThemes||u.profileThemes.indexOf('theme_red')<0)){u.profileTheme='theme_bee'}if(!u.profileItem)u.profileItem=null;if(!u.profileItemUid)u.profileItemUid=null;if(typeof u.casesV2Unlocked!=='boolean')u.casesV2Unlocked=false;if(typeof u.casesV3Unlocked!=='boolean')u.casesV3Unlocked=false;
 return u}
 function toast(msg,type){type=type||'ok';var t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>t.classList.remove('show'),2600)}
-function updateBalance(){document.getElementById('balance').textContent=fmt(user.balance);document.getElementById('cells').textContent=fmt(user.cells);document.getElementById('neon').textContent=fmt(user.neon);var tk=document.getElementById('tickets');if(tk)tk.textContent=fmt(user.tickets||0);updateBoostsBar();syncPublicProfile();updateContestUI()}
+function fmtShort(n){n=Number(n)||0;var a=Math.abs(n);if(a<1e6)return fmt(n);var u=[[1e27,'ссптл'],[1e24,'сптл'],[1e21,'сксл'],[1e18,'квнтлн'],[1e15,'квдрлн'],[1e12,'трлн'],[1e9,'млрд'],[1e6,'млн']];for(var i=0;i<u.length;i++){if(a>=u[i][0]){var v=n/u[i][0];var t=v>=100?String(Math.round(v)):v>=10?String(Math.round(v*10)/10):String(Math.round(v*100)/100);return t.replace('.',',')+' '+u[i][1]}}return fmt(n)}
+function setCurr(id,val){var el=document.getElementById(id);if(!el)return;el.textContent=fmtShort(val);if(el.parentNode)el.parentNode.title=fmt(val)}
+function updateBalance(){setCurr('balance',user.balance);setCurr('cells',user.cells);setCurr('neon',user.neon);setCurr('tickets',user.tickets||0);updateBoostsBar();syncPublicProfile();updateContestUI()}
 var globalEvent={};
 var GLOBAL_EVENT_SPECS={
   luck2:{cost:100,mult:2,label:'Удача X2',short:'🌍 Удача X2',cls:'global'},
@@ -2013,7 +2198,7 @@ document.querySelectorAll('[data-altar]').forEach(function(btn){
 });
 
 
-function syncPublicProfile(){if(!firebaseReady||!user)return;var pub={nick:user.nick,balance:user.balance,cells:user.cells,neon:user.neon,workLevel:user.workLevel||1,xp:user.xp||0,casesOpened:user.casesOpened||0,skin:user.skin||'default',skins:user.skins||['default'],profileTheme:user.profileTheme||'theme_bee',profileItem:user.profileItem||null,tickets:user.tickets||0,bpLevel:user.bpLevel||1,updated:Date.now(),invPreview:(user.inventory||[]).slice(0,12).map(function(i){return{emoji:i.emoji,name:i.name,price:i.price,rarity:i.rarity}})};db.ref('players/'+normalizeNick(user.nick)).update(pub).catch(function(){});/* pass/passHash/isAdmin никогда не пишем в RTDB */}
+function syncPublicProfile(){if(!firebaseReady||!user)return;var pub={nick:user.nick,balance:user.balance,cells:user.cells,neon:user.neon,workLevel:user.workLevel||1,xp:user.xp||0,casesOpened:user.casesOpened||0,skin:user.skin||'default',skins:user.skins||['default'],profileTheme:user.profileTheme||'theme_bee',profileItem:user.profileItem||null,tickets:user.tickets||0,bpLevel:user.bpLevel||1,updated:Date.now(),invPreview:(user.inventory||[]).slice(0,12).map(function(i){return{emoji:i.emoji,name:i.name,price:i.price,rarity:i.rarity}})};db.ref('players/'+normalizeNick(user.nick)).update(pub).catch(function(e){fbErr('players write',e)});/* pass/passHash/isAdmin никогда не пишем в RTDB */}
 function setupPresence(){
   if(!db||!user)return;
   var authUser=(firebase.auth&&firebase.auth().currentUser)||null;
@@ -2027,7 +2212,7 @@ function setupPresence(){
       presenceRef.onDisconnect().remove().then(function(){
         return presenceRef.set({nick:user.nick,t:Date.now()});
       }).catch(function(err){
-        console.warn('presence write',err&&err.message);
+        fbErr('presence write',err);
       });
     };
     db.ref('.info/connected').on('value',function(snap){
@@ -2046,8 +2231,8 @@ function setupPresence(){
       if(n<1) n=1;
       setOnlineCount(n);
     },function(err){
-      console.warn('presence read',err&&err.message);
-      setOnlineCount(1); // локально хотя бы ты
+      fbErr('presence read',err);
+      setOnlineCount('⚠');
     });
     // heartbeat каждые 25с — чтобы стейл-записи не копились, и мы были видны
     if(window.__presenceBeat)clearInterval(window.__presenceBeat);
@@ -2178,6 +2363,7 @@ function ensureAdminAccount(){
       xp:0,
       casesOpened:99999,
       casesV2Unlocked:true,
+      casesV3Unlocked:true,
       prestige:10,
       honeyMult:10,
       dailyStreak:30,
@@ -2210,6 +2396,7 @@ function ensureAdminAccount(){
       if((all[key].neon||0)<1000)all[key].neon=9999999;
       if((all[key].cells||0)<100)all[key].cells=9999999;
       all[key].casesV2Unlocked=true;
+      all[key].casesV3Unlocked=true;
     }
     saveLocalUsers(all);
   }catch(e){console.warn('ensureAdminAccount',e)}
@@ -2224,7 +2411,7 @@ function tryAdminGate(code){
 }
 
 (function(){initFirebase();ensureAdminAccount();var session=localStorage.getItem(LS_SESSION);if(!session)return;var all=loadLocalUsers(),key=normalizeNick(session);if(all[key]){user=ensureUserFields(all[key]);enterApp()}})();
-document.querySelectorAll('.nav-btn').forEach(function(btn){btn.onclick=function(){playSound('click');document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});btn.classList.add('active');var tabEl=document.getElementById('tab-'+btn.dataset.tab);if(tabEl)tabEl.classList.add('active');if(btn.dataset.tab==='inventory'){renderInv();switchInvTab((document.querySelector('[data-invtab].active')&&document.querySelector('[data-invtab].active').getAttribute('data-invtab'))||'items');renderInvSkins()}if(btn.dataset.tab==='upgrade'){renderUpgInv();renderTargets()}if(btn.dataset.tab==='leaders')renderLeaders();if(btn.dataset.tab==='shop'){switchShopTab((document.querySelector('[data-shoptab].active')&&document.querySelector('[data-shoptab].active').getAttribute('data-shoptab'))||'items')}if(btn.dataset.tab==='levels')updateLevelsUI();if(btn.dataset.tab==='history')renderHistory();if(btn.dataset.tab==='battlepass')renderBattlePass();if(btn.dataset.tab==='cases'){if(typeof renderCases==='function')renderCases()}if(btn.dataset.tab==='casesv2'){if(typeof renderCasesV2==='function')renderCasesV2()}}});
+document.querySelectorAll('.nav-btn').forEach(function(btn){btn.onclick=function(){playSound('click');document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});btn.classList.add('active');var tabEl=document.getElementById('tab-'+btn.dataset.tab);if(tabEl)tabEl.classList.add('active');if(btn.dataset.tab==='inventory'){renderInv();switchInvTab((document.querySelector('[data-invtab].active')&&document.querySelector('[data-invtab].active').getAttribute('data-invtab'))||'items');renderInvSkins()}if(btn.dataset.tab==='upgrade'){renderUpgInv();renderTargets()}if(btn.dataset.tab==='leaders')renderLeaders();if(btn.dataset.tab==='shop'){switchShopTab((document.querySelector('[data-shoptab].active')&&document.querySelector('[data-shoptab].active').getAttribute('data-shoptab'))||'items')}if(btn.dataset.tab==='levels')updateLevelsUI();if(btn.dataset.tab==='history')renderHistory();if(btn.dataset.tab==='battlepass')renderBattlePass();if(btn.dataset.tab==='cases'){if(typeof renderCases==='function')renderCases()}if(btn.dataset.tab==='casesv2'){if(typeof renderCasesV2==='function')renderCasesV2()}if(btn.dataset.tab==='casesv3'){if(typeof renderCasesV3==='function')renderCasesV3()}}});
 document.getElementById('btn-stats').onclick=()=>{playSound('click');loadStats();document.getElementById('stats-modal').classList.add('active')};
 document.getElementById('stats-close').onclick=()=>{playSound('click');document.getElementById('stats-modal').classList.remove('active')};
 
@@ -2394,6 +2581,34 @@ function renderCasesV2(){
     el.onclick=function(){playSound('click');openCase(el.dataset.id)};
   });
 }
+function renderCasesV3(){
+  var lock=document.getElementById('casesv3-lock');
+  var grid=document.getElementById('casesv3-grid');
+  if(!lock||!grid)return;
+  if(!user||!user.casesV3Unlocked){
+    lock.style.display='block';grid.style.display='none';return;
+  }
+  lock.style.display='none';grid.style.display='flex';
+  var list=CASES_V3.slice().sort(function(a,b){return a.price-b.price});
+  grid.innerHTML=list.map(function(c){
+    return '<div class="case-card" data-id="'+c.id+'"><div class="case-emoji">'+(typeof caseVisual==='function'?caseVisual(c,56):(c.emoji||'📦'))+'</div><div class="case-info"><div class="case-name">'+c.name+'</div><div class="case-desc">'+c.desc+'</div><div class="case-meta"><span class="case-price">'+fmt(c.price)+' 🍯</span><span class="case-rarity rarity-'+(c.rarity||'mythic')+'">'+(c.rarity||'mythic')+'</span></div></div></div>';
+  }).join('');
+  grid.querySelectorAll('.case-card').forEach(function(el){
+    el.onclick=function(){playSound('click');openCase(el.dataset.id)};
+  });
+}
+function unlockCasesV3(){
+  if(!user)return;
+  if(user.casesV3Unlocked){renderCasesV3();return}
+  var cost=CASES_V3_UNLOCK;
+  if(user.balance<cost){toast('Нужно '+fmt(cost)+' 🍯','err');playSound('fail');return}
+  if(!confirm('Открыть Кейсы V3 за '+fmt(cost)+' 🍯?'))return;
+  user.balance-=cost;user.casesV3Unlocked=true;
+  saveUserLocal();updateBalance();playSound('buy');toast('Кейсы V3 разблокированы!');
+  renderCasesV3();
+  if(typeof pushEvent==='function')pushEvent('<b>'+user.nick+'</b> открыл Кейсы V3');
+}
+document.getElementById('btn-unlock-casesv3')&&(document.getElementById('btn-unlock-casesv3').onclick=function(){playSound('click');unlockCasesV3()});
 function unlockCasesV2(){
   if(!user)return;
   if(user.casesV2Unlocked){renderCasesV2();return}
@@ -2413,7 +2628,7 @@ function buildRouletteStrip(pool, won, len, targetIdx){
   return strip;
 }
 function openCase(id){
-  currentCase=(CASES.find(function(c){return c.id===id})||(typeof CASES_V2!=='undefined'?CASES_V2.find(function(c){return c.id===id}):null));
+  currentCase=(CASES.find(function(c){return c.id===id})||(typeof CASES_V2!=='undefined'?CASES_V2.find(function(c){return c.id===id}):null)||(typeof CASES_V3!=='undefined'?CASES_V3.find(function(c){return c.id===id}):null));
   if(!currentCase){toast('Кейс не найден','err');return}
   document.getElementById('modal-name').textContent=currentCase.name;
   document.getElementById('case-res').innerHTML='';
@@ -2429,7 +2644,7 @@ function openCase(id){
   var sumW=drops.reduce(function(s,d){return s+(d.c||0)},0)||1;
   var listHtml=drops.slice().sort(function(a,b){return (getItem(b.id)||{}).price-(getItem(a.id)||{}).price}).map(function(d){
     var it=getItem(d.id);if(!it)return '';
-    var pct=Math.round((d.c/sumW)*10000)/100;
+    var pctRaw=(d.c/sumW)*100;var pct=pctRaw>=1?Math.round(pctRaw*100)/100:(pctRaw>=0.0001?Number(pctRaw.toPrecision(2)):'<0.0001');
     return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #221e18">'+
       '<span style="font-size:1.4rem">'+it.emoji+'</span>'+
       '<span style="flex:1;font-size:.82rem;font-weight:600">'+it.name+'</span>'+
@@ -2460,11 +2675,20 @@ function renderRouletteRows(qty){
 }
 document.getElementById('modal-close').onclick=()=>document.getElementById('case-modal').classList.remove('active');
 (function(){var plus=document.getElementById('qty-plus'),minus=document.getElementById('qty-minus');if(!plus)return;function sync(){document.getElementById('open-qty').textContent=openQty;if(!currentCase)return;var mult=getLuckMult();document.getElementById('btn-open').textContent='Открыть'+(openQty>1?' x'+openQty:'')+' за '+fmt(currentCase.price*openQty)+' 🍯'+(mult>1?' (удача)':'')}plus.onclick=function(){openQty=Math.min(5,openQty+1);sync();if(currentCase&&!caseSpinning)renderRouletteRows(openQty)};minus.onclick=function(){openQty=Math.max(1,openQty-1);sync();if(currentCase&&!caseSpinning)renderRouletteRows(openQty)}})();
-function rollDrop(drops,luckMult,casePrice){
+function rollDrop(drops,luckMult,casePrice,bal){
   function pick(){
     var weighted=drops.map(function(d){
       var it=getItem(d.id);
       if(!it)return{id:d.id,c:0.01};
+      if(bal){
+        var wb=Math.max(0.00001,d.c||0.00001);
+        if(luckMult>1){
+          if(it.price>=(casePrice||0))wb*=1+(luckMult-1)*0.06;
+          else wb*=Math.max(0.6,1-(luckMult-1)*0.015);
+        }
+        if(it.price>(casePrice||0)&&getActiveGlobalEvents().some(function(ev){return ev.type==='storm'}))wb*=1.15;
+        return{id:d.id,c:wb};
+      }
       var w=Math.max(0.05,d.c||1);
       // мягкий house edge: дорогие реже, но не убиваем окуп
       if(casePrice&&it.price>casePrice){
@@ -2496,12 +2720,12 @@ function rollDrop(drops,luckMult,casePrice){
   }
   var it=pick()||{id:0,name:'Пусто',emoji:'❔',price:1,rarity:'common'};
   // редкий хард-кап только на экстремальные 40x+
-  if(casePrice&&it.price>casePrice*40&&Math.random()>0.08){
+  if(!bal&&casePrice&&it.price>casePrice*40&&Math.random()>0.08){
     var safer=drops.map(function(d){return getItem(d.id)}).filter(function(x){return x&&x.price<=casePrice*12}).sort(function(a,b){return b.price-a.price});
     if(safer.length)it=safer[Math.floor(Math.random()*Math.min(5,safer.length))];
   }
   // лёгкий промах ~6% (раньше 10-14%) — иногда минус, но не постоянно
-  if(casePrice&&it.price>=casePrice&&Math.random()<0.06){
+  if(!bal&&casePrice&&it.price>=casePrice&&Math.random()<0.06){
     var mid=drops.map(function(d){return getItem(d.id)}).filter(function(x){return x&&x.price>=casePrice*0.35&&x.price<casePrice}).sort(function(a,b){return b.price-a.price});
     if(mid.length)it=mid[Math.floor(Math.random()*Math.min(4,mid.length))];
   }
@@ -2528,7 +2752,7 @@ document.getElementById('btn-open').onclick=function(){
   var fast=document.getElementById('fast-open')&&document.getElementById('fast-open').checked;
   var luck=getLuckMult();
   var wins=[];
-  for(var i=0;i<qty;i++) wins.push(rollDrop(currentCase.drops,luck,currentCase.price));
+  for(var i=0;i<qty;i++) wins.push(rollDrop(currentCase.drops,luck,currentCase.price,currentCase.bal));
 
   var openFinished=false,openWatchdog=null;
   function finishOpen(){
@@ -2664,8 +2888,8 @@ function updateFromSlot(){var slot=document.getElementById('slot-from');if(!sele
 function renderTargets(){
   var box=document.getElementById('upg-targets');
   var total=getFromTotal();
-  var list=ITEMS.filter(function(i){return i.price>total}).sort(function(a,b){return a.price-b.price});
-  if(!list.length)list=ITEMS.filter(function(i){return i.price>=50}).sort(function(a,b){return a.price-b.price}).slice(0,24);
+  var list=ITEMS.filter(function(i){return !i.hid&&i.price>total}).sort(function(a,b){return a.price-b.price});
+  if(!list.length)list=ITEMS.filter(function(i){return !i.hid&&i.price>=50}).sort(function(a,b){return a.price-b.price}).slice(0,24);
   box.innerHTML=list.map(function(it){return '<div class="mini" data-id="'+it.id+'" title="'+it.name+'">'+itemVisual(it,34)+'<span class="pt">'+it.price+'</span></div>'}).join('');
   box.querySelectorAll('.mini').forEach(function(el){
     el.onclick=function(){
@@ -2700,8 +2924,7 @@ function updateChance(){
   if(ratio>=1){
     chance=Math.min(78, 62+(ratio-1)*8);
   }else{
-    chance=ratio*100*0.98;
-    if(ratio<=0.5) chance=50*Math.pow(ratio/0.5,0.92);
+    chance=ratio*100*0.94; /* всегда ниже честного: шанс < отношения цен, плюса нет */
     if(ratio<0.12) chance*=0.85;
     if(ratio<0.06) chance*=0.75;
   }
@@ -2736,7 +2959,7 @@ function pickMultOptions(mult){
   var total=getFromTotal();
   var target=total*mult;
   // gather candidates around target: slightly below, exact-ish, slightly above
-  var pool=ITEMS.filter(function(it){return it.price>total*0.85}).slice().sort(function(a,b){return a.price-b.price});
+  var pool=ITEMS.filter(function(it){return !it.hid&&it.price>total*0.85}).slice().sort(function(a,b){return a.price-b.price});
   if(!pool.length)return [];
   var exact=null, worse=null, better=null, exactDiff=Infinity;
   pool.forEach(function(it){
@@ -4313,7 +4536,7 @@ function renderLeaders(){
       var list=[];
       snap.forEach(function(c){var u=c.val()||{};list.push({nick:u.nick||c.key,balance:u.balance||0,cells:u.cells||0,neon:u.neon||0,workLevel:u.workLevel||1,casesOpened:u.casesOpened||0})});
       mergeAndDraw(list);
-    },function(){mergeAndDraw([])});
+    },function(err){fbErr('players read (топ)',err);mergeAndDraw([])});
   } else {
     mergeAndDraw([]);
   }
@@ -4385,7 +4608,7 @@ function openProfile(nick){
 if(user && normalizeNick(nick)===normalizeNick(user.nick)){
     show({nick:user.nick,balance:user.balance,cells:user.cells,neon:user.neon,workLevel:user.workLevel,casesOpened:user.casesOpened,inventory:user.inventory,skin:user.skin,skins:user.skins,tickets:user.tickets,bpLevel:user.bpLevel,profileTheme:user.profileTheme,profileItem:user.profileItem});
   } else if(firebaseReady){
-    db.ref('players/'+normalizeNick(nick)).once('value',function(snap){var d=snap.val()||{nick:nick};show(d)});
+    db.ref('players/'+normalizeNick(nick)).once('value',function(snap){var d=snap.val();if(!d){var all0=loadLocalUsers();d=all0[normalizeNick(nick)]?ensureUserFields(all0[normalizeNick(nick)]):{nick:nick}}show(d)},function(err){fbErr('players read (профиль)',err);var all1=loadLocalUsers();var d1=all1[normalizeNick(nick)];if(d1)show(ensureUserFields(d1));else body.innerHTML='Не удалось загрузить профиль. Ошибка Firebase: '+((err&&err.code)||'нет доступа')});
   } else {
     var all=loadLocalUsers();var d=all[normalizeNick(nick)];
     if(d)show(ensureUserFields(d));else body.innerHTML='Игрок не найден';
@@ -4647,7 +4870,7 @@ function setupAdminUI(){
   var gc=document.getElementById('adm-give-cells');
   if(gc)gc.onclick=function(){if(!isAdminUser())return;user.cells=(user.cells||0)+1000;saveUserLocal();updateBalance();toast('+1 000 🟤')};
   var ml=document.getElementById('adm-max-level');
-  if(ml)ml.onclick=function(){if(!isAdminUser())return;user.workLevel=99;user.casesV2Unlocked=true;user.bpLevel=Math.max(user.bpLevel||1,50);saveUserLocal();updateBalance();if(typeof updateLevelsUI==='function')updateLevelsUI();toast('Макс уровень')};
+  if(ml)ml.onclick=function(){if(!isAdminUser())return;user.workLevel=99;user.casesV2Unlocked=true;user.casesV3Unlocked=true;user.bpLevel=Math.max(user.bpLevel||1,50);saveUserLocal();updateBalance();if(typeof updateLevelsUI==='function')updateLevelsUI();toast('Макс уровень')};
   var ke=document.getElementById('adm-kill-events');
   if(ke)ke.onclick=function(){if(!isAdminUser())return;cancelAllEvents()};
   var ex=document.getElementById('adm-extend-15');
