@@ -585,7 +585,7 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
 </div>
 <div class="upg-needle" id="wheel-pointer"><div class="tip"></div><div class="arm"></div></div>
 </div>
-<div class="upg-luck-hint" id="upg-luck-hint">Удача апгрейда — только от глобальных ивентов</div>
+<div class="upg-luck-hint" id="upg-luck-hint">Удача апгрейда: глобальные ивенты или админ ×1.1–×1.5</div>
 <div class="mult-row">
 <button type="button" class="mult-btn" data-m="2">цель x2</button>
 <button type="button" class="mult-btn" data-m="3">цель x3</button>
@@ -722,9 +722,9 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
 </div>
 <div class="shop-section"><h3>🌍 Глобальные ивенты · 2 мин</h3>
 <div class="shop-desc" style="margin:-4px 0 10px;color:var(--dim);font-size:.8rem">Оплата неоновыми ульями 🏰. Действует на всех.</div>
-<div class="shop-row"><div class="shop-info"><div class="shop-name">🍯 Удача X2 для всех</div><div class="shop-desc">4 мин · с 3 ур. · повтор = +4 мин</div><div class="shop-price">100 🏰</div></div><button type="button" class="btn-shop" data-global-event="luck2">Запустить</button></div>
-<div class="shop-row"><div class="shop-info"><div class="shop-name">💜 Удача X3 для всех</div><div class="shop-desc">4 мин · с 3 ур. · повтор = +4 мин</div><div class="shop-price">300 🏰</div></div><button type="button" class="btn-shop purple" data-global-event="luck3">Запустить</button></div>
-<div class="shop-row"><div class="shop-info"><div class="shop-name">⚡ Удача X5 для всех</div><div class="shop-desc">4 мин · с 3 ур. · повтор = +4 мин</div><div class="shop-price">720 🏰</div></div><button type="button" class="btn-shop purple" data-global-event="luck5">Запустить</button></div>
+<div class="shop-row"><div class="shop-info"><div class="shop-name">📦 Удача кейсов X2</div><div class="shop-desc">Только кейсы · 4 мин · с 3 ур. · повтор = +4 мин</div><div class="shop-price">100 🏰</div></div><button type="button" class="btn-shop" data-global-event="luck2">Запустить</button></div>
+<div class="shop-row"><div class="shop-info"><div class="shop-name">📦 Удача кейсов X3</div><div class="shop-desc">Только кейсы · 4 мин · с 3 ур. · повтор = +4 мин</div><div class="shop-price">300 🏰</div></div><button type="button" class="btn-shop purple" data-global-event="luck3">Запустить</button></div>
+<div class="shop-row"><div class="shop-info"><div class="shop-name">📦 Удача кейсов X5</div><div class="shop-desc">Кейсы (+лёгкий апгрейд) · 4 мин · с 3 ур.</div><div class="shop-price">720 🏰</div></div><button type="button" class="btn-shop purple" data-global-event="luck5">Запустить</button></div>
 <div class="shop-row"><div class="shop-info"><div class="shop-name">🥇 Золотой ивент</div><div class="shop-desc">4 мин · ~50% Gold · цена ×2</div><div class="shop-price">480 🏰</div></div><button type="button" class="btn-shop" data-global-event="gold">Запустить</button></div>
 <div class="shop-row"><div class="shop-info"><div class="shop-name">🌈 Радужный ивент</div><div class="shop-desc">4 мин · ~50% Rainbow · цена ×4</div><div class="shop-price">1600 🏰</div></div><button type="button" class="btn-shop cyan" data-global-event="rainbow">Запустить</button></div>
 <div class="shop-row"><div class="shop-info"><div class="shop-name">🍬 Кэнди ивент</div><div class="shop-desc">4 мин · ~50% Candy · цена ×5</div><div class="shop-price">900 🏰</div></div><button type="button" class="btn-shop" data-global-event="candy">Запустить</button></div>
@@ -1042,43 +1042,40 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
   <div class="modal-sheet">
     <div class="modal-head"><div class="modal-title">🛡 Админ-панель</div><button type="button" class="modal-close" id="admin-close">×</button></div>
     <div class="admin-section">
-      <h4>Ивенты (глобальные)</h4>
+      <h4>📦 Удача для КЕЙСОВ (глобально · всем)</h4>
+      <div style="font-size:.76rem;color:var(--dim);margin-bottom:8px">Только дропы из кейсов. Не трогает апгрейд (кроме лёгкого бонуса у X5).</div>
       <div class="admin-grid">
-        <button type="button" class="btn-shop" data-adm-ev="luck2">Удача X2</button>
-        <button type="button" class="btn-shop purple" data-adm-ev="luck3">Удача X3</button>
-        <button type="button" class="btn-shop purple" data-adm-ev="luck5">Удача X5</button>
+        <button type="button" class="btn-shop" data-adm-ev="luck2">Кейсы X2</button>
+        <button type="button" class="btn-shop purple" data-adm-ev="luck3">Кейсы X3</button>
+        <button type="button" class="btn-shop purple" data-adm-ev="luck5">Кейсы X5</button>
+      </div>
+    </div>
+    <div class="admin-section">
+      <h4>⬆ Удача для АПГРЕЙДА (только у тебя · админ)</h4>
+      <div style="font-size:.76rem;color:var(--dim);margin-bottom:8px">Множитель к шансу апгрейда. Видно в верхней полоске и на вкладке Апгрейд. Сейчас: <b id="adm-upg-luck-val" style="color:var(--gold)">×1</b></div>
+      <div class="admin-grid" id="adm-upg-luck-grid">
+        <button type="button" class="btn-sec" data-adm-upg-luck="1">Апгр ×1</button>
+        <button type="button" class="btn-shop" data-adm-upg-luck="1.1">Апгр ×1.1</button>
+        <button type="button" class="btn-shop" data-adm-upg-luck="1.2">Апгр ×1.2</button>
+        <button type="button" class="btn-shop" data-adm-upg-luck="1.3">Апгр ×1.3</button>
+        <button type="button" class="btn-shop" data-adm-upg-luck="1.4">Апгр ×1.4</button>
+        <button type="button" class="btn-shop purple" data-adm-upg-luck="1.5">Апгр ×1.5</button>
+      </div>
+    </div>
+    <div class="admin-section">
+      <h4>🌍 Другие глобальные ивенты</h4>
+      <div class="admin-grid">
         <button type="button" class="btn-shop" data-adm-ev="gold">🥇 Gold</button>
         <button type="button" class="btn-shop cyan" data-adm-ev="rainbow">🌈 Rainbow</button>
         <button type="button" class="btn-shop" data-adm-ev="candy">🍬 Candy</button>
         <button type="button" class="btn-shop" data-adm-ev="storm">🌪 Шторм кейсов</button>
         <button type="button" class="btn-shop" data-adm-ev="honeyRain">🍯 Медовый дождь</button>
-        <button type="button" class="btn-shop purple" data-adm-ev="doubleUpg">⬆ Двойной апгрейд</button>
+        <button type="button" class="btn-shop purple" data-adm-ev="doubleUpg">⬆ Апгрейд×1.35 (глоб.)</button>
         <button type="button" class="btn-shop cyan" data-adm-ev="freeHourly">⏰ Free Hourly</button>
       </div>
       <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn-sec" id="adm-extend-15">+15 мин ко всем</button>
         <button type="button" class="btn-sec" id="adm-kill-events" style="border-color:var(--red);color:var(--red)">Стоп все ивенты</button>
-      </div>
-    </div>
-    <div class="admin-section">
-      <h4>🍀 Удача апгрейда (админ)</h4>
-      <div style="font-size:.76rem;color:var(--dim);margin-bottom:8px">Множитель к шансу апгрейда. Сейчас: <b id="adm-upg-luck-val" style="color:var(--gold)">×1</b></div>
-      <div class="admin-grid">
-        <button type="button" class="btn-sec" data-adm-upg-luck="1">×1 сброс</button>
-        <button type="button" class="btn-shop" data-adm-upg-luck="1.1">×1.1</button>
-        <button type="button" class="btn-shop" data-adm-upg-luck="1.2">×1.2</button>
-        <button type="button" class="btn-shop" data-adm-upg-luck="1.3">×1.3</button>
-        <button type="button" class="btn-shop" data-adm-upg-luck="1.4">×1.4</button>
-        <button type="button" class="btn-shop purple" data-adm-upg-luck="1.5">×1.5</button>
-      </div>
-    </div>
-    <div class="admin-section">
-      <h4>🎲 Удача кейсов (глобальные, как было)</h4>
-      <div style="font-size:.76rem;color:var(--dim);margin-bottom:8px">Запускает те же глобальные ивенты удачи на 4 мин (или +4 мин)</div>
-      <div class="admin-grid">
-        <button type="button" class="btn-shop" data-adm-ev="luck2">Кейсы X2</button>
-        <button type="button" class="btn-shop purple" data-adm-ev="luck3">Кейсы X3</button>
-        <button type="button" class="btn-shop purple" data-adm-ev="luck5">Кейсы X5</button>
       </div>
     </div>
     <div class="admin-section">
@@ -2074,32 +2071,33 @@ function setCurr(id,val){var el=document.getElementById(id);if(!el)return;el.tex
 function updateBalance(){setCurr('balance',user.balance);setCurr('cells',user.cells);setCurr('neon',user.neon);setCurr('tickets',user.tickets||0);updateBoostsBar();syncPublicProfile();updateContestUI()}
 var globalEvent={};
 var GLOBAL_EVENT_SPECS={
-  luck2:{cost:100,mult:2,label:'Удача X2',short:'🌍 Удача X2',cls:'global'},
-  luck3:{cost:300,mult:3,label:'Удача X3',short:'💜 Удача X3',cls:'x3'},
-  luck5:{cost:720,mult:5,label:'Удача X5',short:'⚡ Удача X5',cls:'x3'},
+  luck2:{cost:100,mult:2,label:'Удача кейсов X2',short:'📦 Кейсы X2',cls:'global'},
+  luck3:{cost:300,mult:3,label:'Удача кейсов X3',short:'📦 Кейсы X3',cls:'x3'},
+  luck5:{cost:720,mult:5,label:'Удача кейсов X5',short:'📦 Кейсы X5',cls:'x3'},
   gold:{cost:480,mult:1,label:'Золотой ивент',short:'🥇 Золотой',cls:'x2'},
   rainbow:{cost:1600,mult:1,label:'Радужный ивент',short:'🌈 Радужный',cls:'global'},
   candy:{cost:900,mult:1,label:'Кэнди ивент',short:'🍬 Кэнди',cls:'x3'},
   storm:{cost:500,mult:1,label:'Шторм кейсов',short:'🌪 Шторм',cls:'global'},
   honeyRain:{cost:350,mult:1,label:'Медовый дождь',short:'🍯 Дождь',cls:'x2'},
-  doubleUpg:{cost:600,mult:1,label:'Двойной апгрейд',short:'⬆ Апгрейд×2',cls:'x3'},
+  doubleUpg:{cost:600,mult:1,label:'Двойной апгрейд',short:'⬆ Апгрейд×1.35',cls:'x3'},
   freeHourly:{cost:200,mult:1,label:'Free Hourly',short:'⏰ Hourly',cls:'global'}
 };
 var upgLuckMult=1;
 var EVENT_INFO={
-  luck2:{title:'🍯 Удача X2',body:'<p><b>Что делает:</b> у всех игроков множитель удачи кейсов ×2.</p><p><b>Как работает:</b> при открытии кейса веса дорогих дропов чуть выше, дешёвых — чуть ниже. Действует 4 минуты (повторный запуск добавляет +4 мин).</p><p><b>Откуда:</b> магазин (🏰) или админ-панель.</p>'},
-  luck3:{title:'💜 Удача X3',body:'<p><b>Что делает:</b> глобальная удача кейсов ×3.</p><p><b>Как работает:</b> сильнее смещает ролл в сторону более дорогих чекушек. 4 мин, стак по времени.</p>'},
-  luck5:{title:'⚡ Удача X5',body:'<p><b>Что делает:</b> максимальная удача кейсов ×5.</p><p><b>Как работает:</b> заметно поднимает шанс дорогих дропов. Также слегка усиливает апгрейд. 4 мин.</p>'},
-  gold:{title:'🥇 Золотой ивент',body:'<p><b>Что делает:</b> ~50% шанс мутации GOLD на выпавших чекушках.</p><p><b>Эффект мутации:</b> цена ×2. Длительность 4 минуты.</p>'},
-  rainbow:{title:'🌈 Радужный ивент',body:'<p><b>Что делает:</b> ~50% шанс мутации RAINBOW.</p><p><b>Эффект:</b> цена ×4. Самый жирный мутационный ивент по множителю цены.</p>'},
-  candy:{title:'🍬 Кэнди ивент',body:'<p><b>Что делает:</b> ~50% шанс мутации CANDY.</p><p><b>Эффект:</b> цена ×5. Редкий и сладкий буст экономики.</p>'},
-  storm:{title:'🌪 Шторм кейсов',body:'<p><b>Что делает:</b> ускоряет/бустит открытие кейсов на время ивента.</p><p>Запускается из магазина/админки на 4 минуты.</p>'},
-  honeyRain:{title:'🍯 Медовый дождь',body:'<p><b>Что делает:</b> глобальный медовый буст — больше мёда с активностей на время ивента.</p>'},
-  doubleUpg:{title:'⬆ Двойной апгрейд',body:'<p><b>Что делает:</b> усиливает шанс апгрейда (×1.35 к расчёту шанса).</p><p>Полезно, когда целишься в дорогую чекушку.</p>'},
-  freeHourly:{title:'⏰ Free Hourly',body:'<p><b>Что делает:</b> упрощает/ускоряет получение ежечасного бонуса на время ивента.</p>'},
-  personal_x2:{title:'Личный X2',body:'<p>Твой личный буст удачи ×2 (соты). Действует только на тебя.</p>'},
-  personal_x3:{title:'Личный X3',body:'<p>Твой личный буст удачи ×3 (соты). Действует только на тебя.</p>'},
-  global_legacy:{title:'🌐 Глобальный X2',body:'<p>Старый глобальный буст ×2. Аналогичен удаче X2.</p>'}
+  luck2:{title:'📦 Удача кейсов X2',body:'<p><b>Для кого:</b> только кейсы (глобально всем).</p><p><b>Что делает:</b> множитель удачи дропов ×2 — чуть чаще дорогие чекушки.</p><p><b>Длительность:</b> 4 мин, повтор = +4 мин.</p><p><b>Апгрейд:</b> почти не затрагивает.</p>'},
+  luck3:{title:'📦 Удача кейсов X3',body:'<p><b>Для кого:</b> только кейсы (глобально всем).</p><p><b>Что делает:</b> удача дропов ×3.</p><p><b>Апгрейд:</b> почти не затрагивает.</p>'},
+  luck5:{title:'📦 Удача кейсов X5',body:'<p><b>Для кого:</b> в основном кейсы (×5 к дропам).</p><p>Дополнительно слегка усиливает апгрейд.</p><p>4 мин, повтор = +4 мин.</p>'},
+  gold:{title:'🥇 Золотой ивент',body:'<p><b>Что делает:</b> ~50% шанс мутации GOLD на выпавших чекушках.</p><p><b>Эффект:</b> цена ×2. 4 минуты.</p>'},
+  rainbow:{title:'🌈 Радужный ивент',body:'<p><b>Что делает:</b> ~50% шанс мутации RAINBOW.</p><p><b>Эффект:</b> цена ×4.</p>'},
+  candy:{title:'🍬 Кэнди ивент',body:'<p><b>Что делает:</b> ~50% шанс мутации CANDY.</p><p><b>Эффект:</b> цена ×5.</p>'},
+  storm:{title:'🌪 Шторм кейсов',body:'<p>Глобальный ивент вокруг кейсов на 4 минуты.</p>'},
+  honeyRain:{title:'🍯 Медовый дождь',body:'<p>Глобальный медовый буст на время ивента.</p>'},
+  doubleUpg:{title:'⬆ Двойной апгрейд (глобальный)',body:'<p><b>Для кого:</b> апгрейд у всех.</p><p>Усиливает шанс апгрейда примерно ×1.35. Не путать с админ-множителем ×1.1–×1.5.</p>'},
+  freeHourly:{title:'⏰ Free Hourly',body:'<p>Упрощает/ускоряет ежечасный бонус на время ивента.</p>'},
+  personal_x2:{title:'Личный X2',body:'<p>Твой личный буст удачи ×2 (соты). Влияет на кейсы. Только ты.</p>'},
+  personal_x3:{title:'Личный X3',body:'<p>Твой личный буст удачи ×3 (соты). Влияет на кейсы. Только ты.</p>'},
+  global_legacy:{title:'🌐 Глобальный X2',body:'<p>Старый глобальный буст ×2. Аналогичен удаче кейсов X2.</p>'},
+  admin_upg:{title:'⬆ Удача апгрейда (админ)',body:'<p><b>Только для апгрейда</b>, не для кейсов.</p><p>Админ-множитель ×1.1 … ×1.5 к шансу апгрейда. Включается в админ-панели, виден в верхней полоске, пока не сброшен на ×1.</p>'}
 };
 function showEventInfo(type){
   var info=EVENT_INFO[type]||{title:'Ивент',body:'<p>Нет описания для этого ивента.</p>'};
@@ -2154,6 +2152,11 @@ function updateBoostsBar(){
     var who=ev.nick?(' · '+ev.nick):'';
     parts.push('<span class="boost-pill '+spec.cls+'" data-evinfo="'+ev.type+'" style="cursor:pointer">'+spec.short+' · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+who+'</span>');
   });
+  // Админ-удача апгрейда — всегда видно в полоске, пока ≠ 1
+  var aum=Number(upgLuckMult)||1;
+  if(aum>1){
+    parts.push('<span class="boost-pill x3" data-evinfo="admin_upg" style="cursor:pointer;border-color:var(--gold)">⬆ Апгрейд ×'+aum+'</span>');
+  }
   if(parts.length){bar.innerHTML=parts.join('');bar.classList.add('show');bar.querySelectorAll('[data-evinfo]').forEach(function(el){el.onclick=function(){showEventInfo(el.getAttribute('data-evinfo'))}})}
   else{bar.innerHTML='';bar.classList.remove('show')}
   var st=document.getElementById('global-event-status');
@@ -2981,7 +2984,7 @@ function updateChance(){
   if(!selectedFrom.length||!selectedTo){
     el.textContent='0%';btn.disabled=true;
     if(wheel)wheel.style.background='conic-gradient(#1a1610 0deg 360deg)';
-    if(hint)hint.textContent='Удача апгрейда — только от глобальных ивентов';
+    if(hint)hint.textContent='Удача апгрейда: глобальные ивенты или админ ×1.1–×1.5';
     return;
   }
   var total=getFromTotal();
@@ -4959,21 +4962,31 @@ function setupAdminUI(){
   if(ml)ml.onclick=function(){if(!isAdminUser())return;user.workLevel=99;user.casesV2Unlocked=true;user.casesV3Unlocked=true;user.bpLevel=Math.max(user.bpLevel||1,50);saveUserLocal();updateBalance();if(typeof updateLevelsUI==='function')updateLevelsUI();toast('Макс уровень')};
   var ke=document.getElementById('adm-kill-events');
   if(ke)ke.onclick=function(){if(!isAdminUser())return;cancelAllEvents()};
+  function syncAdmUpgLuckUI(){
+    var v=Number(upgLuckMult)||1;
+    var lab=document.getElementById('adm-upg-luck-val');
+    if(lab)lab.textContent='×'+v;
+    document.querySelectorAll('[data-adm-upg-luck]').forEach(function(btn){
+      var bv=parseFloat(btn.getAttribute('data-adm-upg-luck'));
+      var on=Math.abs(bv-v)<0.001;
+      btn.style.outline=on?'2px solid var(--gold)':'none';
+      btn.style.boxShadow=on?'0 0 12px rgba(240,193,75,.35)':'none';
+    });
+  }
   document.querySelectorAll('[data-adm-upg-luck]').forEach(function(b){
     b.onclick=function(){
       if(!isAdminUser())return;
       var v=parseFloat(b.getAttribute('data-adm-upg-luck'));
       if(!isFinite(v)||v<=0)v=1;
       upgLuckMult=v;
-      var lab=document.getElementById('adm-upg-luck-val');
-      if(lab)lab.textContent='×'+v;
+      syncAdmUpgLuckUI();
       if(typeof updateChance==='function')updateChance();
-      toast('Удача апгрейда ×'+v);
+      if(typeof updateBoostsBar==='function')updateBoostsBar();
+      toast(v===1?'Удача апгрейда сброшена':'Удача апгрейда ×'+v+' (только апгрейд)');
       if(typeof playSound==='function')playSound('click');
     };
   });
-  var lab0=document.getElementById('adm-upg-luck-val');
-  if(lab0)lab0.textContent='×'+(upgLuckMult||1);
+  syncAdmUpgLuckUI();
   var ex=document.getElementById('adm-extend-15');
   if(ex)ex.onclick=function(){
     if(!isAdminUser())return;
