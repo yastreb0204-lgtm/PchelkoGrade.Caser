@@ -534,7 +534,7 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
 <button type="button" class="nav-btn" data-tab="history">История</button>
 <button type="button" class="nav-btn" data-tab="leaders">Топ</button>
 </nav>
-<div id="admin-news" style="max-width:560px;margin:0 auto;padding:10px 14px;background:linear-gradient(90deg,#1a1408,#241c0c);border-bottom:1px solid #3a2e10;color:var(--gold);font-size:.82rem">📄 <b style="color:var(--gold)">UPD4</b> — Кейсы V3 до 1 квинтиллиона · баланс кейсов · апгрейд · Firebase починен</div>
+<div id="admin-news" style="max-width:560px;margin:0 auto;padding:10px 14px;background:linear-gradient(90deg,#1a1408,#241c0c);border-bottom:1px solid #3a2e10;color:var(--gold);font-size:.82rem">📄 <b style="color:var(--gold)">UPD4 · part 2</b> — Магазин всех чекушек · жёсткий стоп ивентов · удача апгрейда в админке</div>
 <main>
 <section id="tab-cases" class="tab active">
 <div class="hourly-box">
@@ -694,7 +694,7 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
 </div>
 <div id="shop-panel-items">
 <div class="shop-section">
-<div class="shop-desc" style="margin-bottom:12px">Все чекушки · +25% к цене · без рандома</div>
+<div class="shop-desc" style="margin-bottom:12px">Все чекушки игры · +35% к цене · без рандома · в индекс не идут</div>
 <div class="item-shop-grid" id="item-shop"></div>
 </div>
 </div>
@@ -887,28 +887,29 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
 <div class="modal-sheet">
 <div class="modal-head"><h2>📄 Обновления</h2><button type="button" class="modal-close" id="upd-close">×</button></div>
 <div style="font-size:.88rem;line-height:1.55">
-<div style="background:linear-gradient(135deg,#1a1408,#241c0c);border:1px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 0 24px rgba(240,193,75,.25);animation:pulseGold 2.4s ease infinite">
-<div style="font-weight:800;color:var(--gold);font-size:1.1rem;margin-bottom:8px">UPD4 · актуальное</div>
-<ul style="margin:0 0 12px;padding-left:18px">
-<li>🆕 Новая вкладка <b>Кейсы V3</b>: 14 кейсов от 1 трлн до 1 квинтиллиона 🍯 (разблокировка 5 трлн)</li>
-<li>🧪 В каждом кейсе V3 свои уникальные чекушки (98 новых) и свои шансы</li>
-<li>⚖️ <b>Экономика кейсов исправлена</b>: кейсы от 1 млн и V2 больше не окупаются с запасом — возврат около 78–85%</li>
-<li>🍀 Удача в дорогих кейсах теперь даёт небольшую прибавку и не ломает баланс</li>
-<li>⬆️ Апгрейд: убран «плюсовой» шанс — теперь он всегда ниже честного. Повышать шанс могут только ивенты админа</li>
-<li>📱 Шапка починена: большие числа сокращаются (трлн, квдрлн, квнтлн), ничего не налезает</li>
-<li>🌐 <b>Исправлен надоедливый баг с Firebase</b>: онлайн, глобальные ивенты, топ, профили, друзья и трейды снова работают</li>
-<li>🔎 Профиль больше не зависает на «Загрузка…», а при проблеме с сетью показывает причину</li>
-</ul>
-<div style="font-weight:700;color:var(--dim);font-size:.95rem;margin-bottom:6px">UPD3</div>
+<div style="background:linear-gradient(135deg,#1a1408,#241c0c);border:1px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 0 28px rgba(240,193,75,.35);animation:pulseGold 2.4s ease infinite">
+<div style="font-weight:800;color:var(--gold);font-size:1.15rem;margin-bottom:8px">⭐ UPD4 · part 2 · новое</div>
 <ul style="margin:0;padding-left:18px">
-<li>Апгрейд: крутится <b>стрелка</b>, шкала шанса стоит на месте</li>
-<li>Удача апгрейда ×2 / ×3 / ×4 — поднимает шанс попадания</li>
-<li>Мутации чекушек видно в инвентаре (GOLD · RAINBOW · CANDY)</li>
-<li>Новые ивенты: золотой, радужный, кэнди, шторм кейсов, медовый дождь</li>
-<li>Батл-пасс <b>«Чекушки»</b></li>
-<li>Баланс кейсов спокойнее: чаще около окупа, реже полный слив</li>
-<li>Новые кейсы и чекушки: Искра, Окуп, Легенда, Абсолют окупа</li>
-<li>Топ и интерфейс удобнее на телефоне</li>
+<li>🛒 <b>Магазин чекушек</b>: теперь все предметы из игры, цена +35% к номиналу</li>
+<li>📖 Покупки из магазина <b>не засчитываются в индекс</b> — только кейсы и апгрейд</li>
+<li>🛑 Отмена всех глобальных ивентов реально гасит их (Firebase + локально)</li>
+<li>🛡 Админ: удача апгрейда ×1.1 … ×1.5 и отдельная удача кейсов</li>
+<li>ℹ️ Клик по ивенту в верхней полоске — окошко «что это и как работает»</li>
+</ul>
+</div>
+<div style="background:#0c0a08;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;opacity:.85">
+<div style="font-weight:700;color:var(--dim);font-size:.95rem;margin-bottom:6px">UPD4</div>
+<ul style="margin:0;padding-left:18px;color:var(--dim);font-size:.84rem">
+<li>Новая вкладка Кейсы V3: 14 кейсов до 1 квинтиллиона 🍯</li>
+<li>Экономика кейсов исправлена · удача в дорогих кейсах слабее</li>
+<li>Апгрейд без «плюсового» шанса · шапка и Firebase починены</li>
+</ul>
+</div>
+<div style="background:#0c0a08;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;opacity:.85">
+<div style="font-weight:700;color:var(--dim);font-size:.95rem;margin-bottom:6px">UPD3</div>
+<ul style="margin:0;padding-left:18px;color:var(--dim);font-size:.84rem">
+<li>Апгрейд: крутится стрелка · мутации · батл-пасс «Чекушки»</li>
+<li>Новые ивенты: золотой, радужный, кэнди, шторм, медовый дождь</li>
 </ul>
 </div>
 <div style="background:#0c0a08;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px">
@@ -1060,6 +1061,27 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
       </div>
     </div>
     <div class="admin-section">
+      <h4>🍀 Удача апгрейда (админ)</h4>
+      <div style="font-size:.76rem;color:var(--dim);margin-bottom:8px">Множитель к шансу апгрейда. Сейчас: <b id="adm-upg-luck-val" style="color:var(--gold)">×1</b></div>
+      <div class="admin-grid">
+        <button type="button" class="btn-sec" data-adm-upg-luck="1">×1 сброс</button>
+        <button type="button" class="btn-shop" data-adm-upg-luck="1.1">×1.1</button>
+        <button type="button" class="btn-shop" data-adm-upg-luck="1.2">×1.2</button>
+        <button type="button" class="btn-shop" data-adm-upg-luck="1.3">×1.3</button>
+        <button type="button" class="btn-shop" data-adm-upg-luck="1.4">×1.4</button>
+        <button type="button" class="btn-shop purple" data-adm-upg-luck="1.5">×1.5</button>
+      </div>
+    </div>
+    <div class="admin-section">
+      <h4>🎲 Удача кейсов (глобальные, как было)</h4>
+      <div style="font-size:.76rem;color:var(--dim);margin-bottom:8px">Запускает те же глобальные ивенты удачи на 4 мин (или +4 мин)</div>
+      <div class="admin-grid">
+        <button type="button" class="btn-shop" data-adm-ev="luck2">Кейсы X2</button>
+        <button type="button" class="btn-shop purple" data-adm-ev="luck3">Кейсы X3</button>
+        <button type="button" class="btn-shop purple" data-adm-ev="luck5">Кейсы X5</button>
+      </div>
+    </div>
+    <div class="admin-section">
       <h4>Тема всем (форс)</h4>
       <div class="admin-grid">
         <button type="button" class="btn-sec" data-adm-theme="theme-bee">🐝 Пчелиная</button>
@@ -1104,6 +1126,12 @@ body.theme-candy::before{content:'🍬 🍭 🍬 🍭 🍬 🍭 🍬 🍭 🍬 �
 </div>
 
 
+<div class="modal" id="event-info-modal">
+  <div class="modal-sheet">
+    <div class="modal-head"><h2 id="event-info-title">Ивент</h2><button type="button" class="modal-close" id="event-info-close">×</button></div>
+    <div id="event-info-body" class="rules-text" style="font-size:.9rem;line-height:1.55"></div>
+  </div>
+</div>
 <div class="modal" id="econ-warn-modal">
   <div class="modal-sheet">
     <div class="modal-head"><h2 style="color:var(--red)">⚠ Экономика</h2><button type="button" class="modal-close" id="econ-warn-close">×</button></div>
@@ -2058,6 +2086,33 @@ var GLOBAL_EVENT_SPECS={
   freeHourly:{cost:200,mult:1,label:'Free Hourly',short:'⏰ Hourly',cls:'global'}
 };
 var upgLuckMult=1;
+var EVENT_INFO={
+  luck2:{title:'🍯 Удача X2',body:'<p><b>Что делает:</b> у всех игроков множитель удачи кейсов ×2.</p><p><b>Как работает:</b> при открытии кейса веса дорогих дропов чуть выше, дешёвых — чуть ниже. Действует 4 минуты (повторный запуск добавляет +4 мин).</p><p><b>Откуда:</b> магазин (🏰) или админ-панель.</p>'},
+  luck3:{title:'💜 Удача X3',body:'<p><b>Что делает:</b> глобальная удача кейсов ×3.</p><p><b>Как работает:</b> сильнее смещает ролл в сторону более дорогих чекушек. 4 мин, стак по времени.</p>'},
+  luck5:{title:'⚡ Удача X5',body:'<p><b>Что делает:</b> максимальная удача кейсов ×5.</p><p><b>Как работает:</b> заметно поднимает шанс дорогих дропов. Также слегка усиливает апгрейд. 4 мин.</p>'},
+  gold:{title:'🥇 Золотой ивент',body:'<p><b>Что делает:</b> ~50% шанс мутации GOLD на выпавших чекушках.</p><p><b>Эффект мутации:</b> цена ×2. Длительность 4 минуты.</p>'},
+  rainbow:{title:'🌈 Радужный ивент',body:'<p><b>Что делает:</b> ~50% шанс мутации RAINBOW.</p><p><b>Эффект:</b> цена ×4. Самый жирный мутационный ивент по множителю цены.</p>'},
+  candy:{title:'🍬 Кэнди ивент',body:'<p><b>Что делает:</b> ~50% шанс мутации CANDY.</p><p><b>Эффект:</b> цена ×5. Редкий и сладкий буст экономики.</p>'},
+  storm:{title:'🌪 Шторм кейсов',body:'<p><b>Что делает:</b> ускоряет/бустит открытие кейсов на время ивента.</p><p>Запускается из магазина/админки на 4 минуты.</p>'},
+  honeyRain:{title:'🍯 Медовый дождь',body:'<p><b>Что делает:</b> глобальный медовый буст — больше мёда с активностей на время ивента.</p>'},
+  doubleUpg:{title:'⬆ Двойной апгрейд',body:'<p><b>Что делает:</b> усиливает шанс апгрейда (×1.35 к расчёту шанса).</p><p>Полезно, когда целишься в дорогую чекушку.</p>'},
+  freeHourly:{title:'⏰ Free Hourly',body:'<p><b>Что делает:</b> упрощает/ускоряет получение ежечасного бонуса на время ивента.</p>'},
+  personal_x2:{title:'Личный X2',body:'<p>Твой личный буст удачи ×2 (соты). Действует только на тебя.</p>'},
+  personal_x3:{title:'Личный X3',body:'<p>Твой личный буст удачи ×3 (соты). Действует только на тебя.</p>'},
+  global_legacy:{title:'🌐 Глобальный X2',body:'<p>Старый глобальный буст ×2. Аналогичен удаче X2.</p>'}
+};
+function showEventInfo(type){
+  var info=EVENT_INFO[type]||{title:'Ивент',body:'<p>Нет описания для этого ивента.</p>'};
+  var t=document.getElementById('event-info-title');
+  var b=document.getElementById('event-info-body');
+  var m=document.getElementById('event-info-modal');
+  if(t)t.textContent=info.title;
+  if(b)b.innerHTML=info.body;
+  if(m)m.classList.add('active');
+  if(typeof playSound==='function')playSound('click');
+}
+document.getElementById('event-info-close')&&(document.getElementById('event-info-close').onclick=function(){document.getElementById('event-info-modal').classList.remove('active')});
+document.getElementById('event-info-modal')&&document.getElementById('event-info-modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('active')});
 
 function getActiveGlobalEvents(now){
   now=now||Date.now();
@@ -2089,17 +2144,17 @@ function getLuckMult(){
 function updateBoostsBar(){
   var bar=document.getElementById('boosts-bar'),now=Date.now(),parts=[];
   if(!bar||!user)return;
-  if(user.boosts&&user.boosts.x3>now){var s=Math.ceil((user.boosts.x3-now)/1000);parts.push('<span class="boost-pill x3">Личный X3 · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</span>')}
-  if(user.boosts&&user.boosts.x2>now){var s2=Math.ceil((user.boosts.x2-now)/1000);parts.push('<span class="boost-pill x2">Личный X2 · '+Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0')+'</span>')}
-  if(globalBoostUntil>now){var sg=Math.ceil((globalBoostUntil-now)/1000);parts.push('<span class="boost-pill global">🌐 Глоб. X2 · '+Math.floor(sg/60)+':'+String(sg%60).padStart(2,'0')+'</span>')}
+  if(user.boosts&&user.boosts.x3>now){var s=Math.ceil((user.boosts.x3-now)/1000);parts.push('<span class="boost-pill x3" data-evinfo="personal_x3" style="cursor:pointer">Личный X3 · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</span>')}
+  if(user.boosts&&user.boosts.x2>now){var s2=Math.ceil((user.boosts.x2-now)/1000);parts.push('<span class="boost-pill x2" data-evinfo="personal_x2" style="cursor:pointer">Личный X2 · '+Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0')+'</span>')}
+  if(globalBoostUntil>now){var sg=Math.ceil((globalBoostUntil-now)/1000);parts.push('<span class="boost-pill global" data-evinfo="global_legacy" style="cursor:pointer">🌐 Глоб. X2 · '+Math.floor(sg/60)+':'+String(sg%60).padStart(2,'0')+'</span>')}
   var active=getActiveGlobalEvents(now);
   active.forEach(function(ev){
     var spec=GLOBAL_EVENT_SPECS[ev.type];if(!spec)return;
     var left=Math.ceil((ev.until-now)/1000);
     var who=ev.nick?(' · '+ev.nick):'';
-    parts.push('<span class="boost-pill '+spec.cls+'">'+spec.short+' · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+who+'</span>');
+    parts.push('<span class="boost-pill '+spec.cls+'" data-evinfo="'+ev.type+'" style="cursor:pointer">'+spec.short+' · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+who+'</span>');
   });
-  if(parts.length){bar.innerHTML=parts.join('');bar.classList.add('show')}
+  if(parts.length){bar.innerHTML=parts.join('');bar.classList.add('show');bar.querySelectorAll('[data-evinfo]').forEach(function(el){el.onclick=function(){showEventInfo(el.getAttribute('data-evinfo'))}})}
   else{bar.innerHTML='';bar.classList.remove('show')}
   var st=document.getElementById('global-event-status');
   if(st){
@@ -2169,6 +2224,20 @@ function listenGlobalEvent(){
 }
 document.querySelectorAll('[data-global-event]').forEach(function(btn){
   btn.onclick=function(){launchGlobalEvent(btn.getAttribute('data-global-event'))};
+  // клик по названию ивента в строке магазина → справка
+  var row=btn.closest('.shop-row');
+  if(row){
+    var info=row.querySelector('.shop-info');
+    if(info&&!info._evInfoBound){
+      info._evInfoBound=true;
+      info.style.cursor='pointer';
+      info.title='Нажми, чтобы узнать как работает ивент';
+      info.addEventListener('click',function(e){
+        e.preventDefault();
+        showEventInfo(btn.getAttribute('data-global-event'));
+      });
+    }
+  }
 });
 
 document.querySelectorAll('[data-altar]').forEach(function(btn){
@@ -2928,7 +2997,7 @@ function updateChance(){
     if(ratio<0.12) chance*=0.85;
     if(ratio<0.06) chance*=0.75;
   }
-  // удача ТОЛЬКО от ивентов (не руками)
+  // удача: глобальные ивенты + админ-множитель upgLuckMult
   var evBonus=1;
   var active=getActiveGlobalEvents();
   var luckBits=[];
@@ -2938,6 +3007,8 @@ function updateChance(){
     else if(ev.type==='luck3'){evBonus=Math.max(evBonus,1.15);luckBits.push('Удача X3')}
     else if(ev.type==='luck2'){evBonus=Math.max(evBonus,1.08);luckBits.push('Удача X2')}
   });
+  var adminUpg=Number(upgLuckMult)||1;
+  if(adminUpg>1){evBonus=Math.max(evBonus,1)*adminUpg;luckBits.push('Админ ×'+adminUpg)}
   if(evBonus>1) chance=Math.min(92, chance*evBonus);
   chance=Math.min(92, Math.max(0.5, Math.round(chance*10)/10));
   el.textContent=chance+'%';
@@ -2951,8 +3022,8 @@ function updateChance(){
   btn.dataset.chance=chance;
   if(hint){
     hint.innerHTML=luckBits.length
-      ? ('🔥 Ивент: <b style="color:var(--gold)">'+luckBits.join(' · ')+'</b> — шанс усилен')
-      : 'Удача апгрейда — только от глобальных ивентов';
+      ? ('🔥 Усиление: <b style="color:var(--gold)">'+luckBits.join(' · ')+'</b>')
+      : 'Удача апгрейда — ивенты или админ-множитель';
   }
 }
 function pickMultOptions(mult){
@@ -3812,8 +3883,8 @@ function claimCodexReward(){
 function renderCodex(){
   if(!user)return;
   if(!Array.isArray(user.discovered))user.discovered=[];
-  // seed: всё что уже в инвентаре тоже в индекс
-  (user.inventory||[]).forEach(function(it){markDiscovered(it)});
+  // seed: инвентарь в индекс, КРОМЕ покупок из магазина
+  (user.inventory||[]).forEach(function(it){if(!it||it.fromShop)return;markDiscovered(it)});
   var found=codexFound(),total=codexTotal();
   var prog=document.getElementById('codex-progress');
   if(prog)prog.innerHTML='Открыто <b style="color:var(--gold)">'+found+'</b> / '+total+' · '+Math.floor(found/Math.max(1,total)*100)+'%';
@@ -4366,7 +4437,7 @@ document.getElementById('boost-x3').onclick=()=>activatePersonalBoost('x3',60000
 
 
 
-function renderItemShop(){var box=document.getElementById('item-shop');var list=ITEMS.filter(i=>i.price<=80000).sort((a,b)=>a.price-b.price);box.innerHTML=list.map(it=>{var buy=Math.round(it.price*1.25);return '<div class="item-shop-card">'+itemVisual(it,54)+'<div class="nm">'+it.name+'</div><div class="pr">'+fmt(buy)+' 🍯</div><button type="button" class="btn-shop" data-id="'+it.id+'" data-price="'+buy+'" style="width:100%;padding:8px;font-size:.78rem">Купить</button></div>'}).join('');box.querySelectorAll('.btn-shop').forEach(btn=>{btn.onclick=function(){var id=+btn.dataset.id,price=+btn.dataset.price;if(user.balance<price){toast('Не хватает мёда','err');return}var it=getItem(id);user.balance-=price;user.inventory.push(Object.assign({},it,{uid:uid()}));if(typeof markDiscovered==='function')markDiscovered(it);saveUserLocal();updateBalance();toast('+ '+it.name)}})}
+function renderItemShop(){var box=document.getElementById('item-shop');if(!box)return;var list=(ITEMS||[]).filter(function(i){return i&&!i.hid&&i.id!=null}).slice().sort(function(a,b){return (a.price||0)-(b.price||0)});if(!list.length){box.innerHTML='<div style="color:var(--dim);padding:16px;text-align:center">Нет чекушек</div>';return}box.innerHTML=list.map(function(it){var buy=Math.round((Number(it.price)||0)*1.35);return '<div class="item-shop-card">'+itemVisual(it,54)+'<div class="nm">'+it.name+'</div><div class="pr">'+fmt(buy)+' 🍯</div><div style="font-size:.68rem;color:var(--dim);margin-bottom:6px">магазин · не в индекс</div><button type="button" class="btn-shop" data-id="'+it.id+'" data-price="'+buy+'" style="width:100%;padding:8px;font-size:.78rem">Купить</button></div>'}).join('');box.querySelectorAll('.btn-shop').forEach(function(btn){btn.onclick=function(){var id=+btn.dataset.id,price=+btn.dataset.price;if(!user){toast('Войди','err');return}if(user.balance<price){toast('Не хватает мёда','err');return}var it=getItem(id);if(!it){toast('Нет предмета','err');return}user.balance-=price;user.inventory.push(Object.assign({},it,{uid:uid(),fromShop:true}));/* магазин НЕ пишет в индекс */saveUserLocal();updateBalance();if(typeof playSound==='function')playSound('buy');toast('+ '+it.name+' (магазин)')}})}
 /* Contest removed — stubs so nothing crashes */
 function initContest(){}
 function updateContestUI(){}
@@ -4681,14 +4752,27 @@ function maybeEconWarn(){
   }
 }
 function cancelAllEvents(){
+  // Полный сброс: локально + Firebase (корень и каждый тип)
   globalEvent={};
+  try{globalBoostUntil=0}catch(e){}
   if(firebaseReady){
     try{db.ref('global/event').remove()}catch(e){}
+    try{
+      Object.keys(GLOBAL_EVENT_SPECS||{}).forEach(function(t){
+        try{db.ref('global/event/'+t).remove()}catch(e2){}
+      });
+    }catch(e){}
   }
-  updateBoostsBar();
-  toast('Все ивенты отменены');
+  try{updateBoostsBar()}catch(e){}
+  var banner=document.getElementById('global-banner');
+  if(banner)banner.classList.remove('show');
+  var st=document.getElementById('global-event-status');
+  if(st)st.textContent='Сейчас глобальных ивентов нет.';
+  toast('Все глобальные ивенты остановлены');
   var m=document.getElementById('econ-warn-modal');
   if(m)m.classList.remove('active');
+  // пересчёт шанса апгрейда без ивентов
+  try{if(typeof updateChance==='function')updateChance()}catch(e){}
 }
 document.getElementById('econ-ok')&&(document.getElementById('econ-ok').onclick=function(){document.getElementById('econ-warn-modal').classList.remove('active')});
 document.getElementById('econ-cancel-all')&&(document.getElementById('econ-cancel-all').onclick=function(){cancelAllEvents()});
@@ -4704,6 +4788,8 @@ function openAdminPanel(){
       sel.appendChild(o);
     });
   }
+  var lab=document.getElementById('adm-upg-luck-val');
+  if(lab)lab.textContent='×'+(typeof upgLuckMult!=='undefined'?upgLuckMult:1);
   document.getElementById('admin-modal').classList.add('active');
 }
 function adminLaunchEvent(type){
@@ -4873,6 +4959,21 @@ function setupAdminUI(){
   if(ml)ml.onclick=function(){if(!isAdminUser())return;user.workLevel=99;user.casesV2Unlocked=true;user.casesV3Unlocked=true;user.bpLevel=Math.max(user.bpLevel||1,50);saveUserLocal();updateBalance();if(typeof updateLevelsUI==='function')updateLevelsUI();toast('Макс уровень')};
   var ke=document.getElementById('adm-kill-events');
   if(ke)ke.onclick=function(){if(!isAdminUser())return;cancelAllEvents()};
+  document.querySelectorAll('[data-adm-upg-luck]').forEach(function(b){
+    b.onclick=function(){
+      if(!isAdminUser())return;
+      var v=parseFloat(b.getAttribute('data-adm-upg-luck'));
+      if(!isFinite(v)||v<=0)v=1;
+      upgLuckMult=v;
+      var lab=document.getElementById('adm-upg-luck-val');
+      if(lab)lab.textContent='×'+v;
+      if(typeof updateChance==='function')updateChance();
+      toast('Удача апгрейда ×'+v);
+      if(typeof playSound==='function')playSound('click');
+    };
+  });
+  var lab0=document.getElementById('adm-upg-luck-val');
+  if(lab0)lab0.textContent='×'+(upgLuckMult||1);
   var ex=document.getElementById('adm-extend-15');
   if(ex)ex.onclick=function(){
     if(!isAdminUser())return;
